@@ -1,0 +1,256 @@
+/* Allgemeine Gestaltung */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #FAF4E9;
+    color: #111111;
+    font-family: monospace;
+    font-size: 20px;
+}
+
+main {
+    width: 90%;
+    margin: auto;
+}
+
+h1 {
+    color: #FF0080;
+    font-size: 80px;
+    margin: 0;
+}
+
+h2 {
+    font-family: Arial, sans-serif;
+    color: #FF0080;
+    font-size: 55px;
+    margin: 30px 0;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #1A3DFE;
+    margin: 35px 0;
+}
+
+
+/* Header */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 30px 2% 10px;
+}
+
+.logo {
+    color: #FF0080;
+    font-size: 35px;
+}
+
+.stern {
+    font-size: 1em;
+}
+
+
+/* Darkmode-Button */
+
+#darkmode {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    color: #1A3DFE;
+    font-family: monospace;
+    font-size: 25px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#darkmode img {
+    width: 50px;
+}
+
+
+/* Navigationsleiste */
+
+header nav {
+    display: flex;
+    justify-content: space-around;
+    background-color: #1A3DFE;
+    border-radius: 40px;
+    width: 94%;
+    margin: 20px auto;
+    padding: 10px;
+}
+
+header nav a {
+    color: #FAF4E9;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+header nav a:hover {
+    color: #FF0080;
+}
+
+
+/* Buttons */
+
+.button {
+    display: inline-block;
+    background-color: #1A3DFE;
+    color: #FAF4E9;
+    font-size: 25px;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 40px;
+    box-shadow: 0 3px 5px #00000030;
+}
+
+.button:hover {
+    background-color: #FF0080;
+}
+
+
+/* Jahresrückblick */
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8%;
+}
+
+.hero img {
+    width: 45%;
+    filter: drop-shadow(0 8px 8px #00000030);
+}
+
+.hero h2 {
+    margin: 0 0 25px;
+}
+
+.jahresrueckblick p {
+    text-align: center;
+    margin: 30px 0;
+}
+
+
+/* Runde Fotogalerie */
+
+.galerie {
+    display: flex;
+    justify-content: space-between;
+    gap: 3%;
+}
+
+.galerie img {
+    width: 14%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+
+/* Filmwelt */
+
+.filmwelt {
+    text-align: center;
+}
+
+.filmkamera {
+    position: relative;
+    width: 65%;
+    margin: 40px auto;
+}
+
+.filmkamera img {
+    width: 100%;
+}
+
+.filmkamera .button {
+    position: absolute;
+    top: 60%;
+    left: 42%;
+    transform: translate(-50%, -50%);
+}
+
+.filmwelt p {
+    margin: 30px 0;
+}
+
+
+/* Steckbrief */
+
+.steckbrief h2 {
+    text-align: center;
+}
+
+.steckbrief-inhalt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5%;
+}
+
+.steckbrief-inhalt div {
+    width: 65%;
+}
+
+.steckbrief-inhalt p {
+    line-height: 1.7;
+}
+
+.steckbrief-inhalt img {
+    width: 30%;
+    transform: rotate(90deg);
+}
+
+
+/* Footer */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    margin: 80px auto 0;
+    padding: 20px 0;
+    color: #A5316E;
+}
+
+footer nav {
+    display: flex;
+    gap: 35px;
+}
+
+footer a {
+    color: #A5316E;
+    font-size: 28px;
+}
+
+footer a:hover {
+    color: #FF0080;
+}
+
+
+/* Darkmode */
+
+body.darkmode {
+    background-color: #171717;
+    color: #FAF4E9;
+}
