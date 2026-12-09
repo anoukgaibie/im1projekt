@@ -37,6 +37,7 @@
     /* Rahmen */
     --rahmen: 2px solid var(--blau);
     --trennlinie: 1px solid var(--blau);
+    --seitenabstand: 5%;
 
     /* Zeilenabstand */
     --zeilenabstand: 1.6;
@@ -66,6 +67,7 @@
 
      body {
          margin: 0;
+         padding: 30px 3% 10px;
          background-color: var(--beige);
          color: var(--schwarz);
          font-family: var(--schrift-text);
@@ -79,11 +81,14 @@
          background-color: transparent;
      }
 
+    .seitenheader .startseite {
+        display: inline-block;
+        margin-left: -40px;
+    }
+
 /* STARTSEITE */
 
 body.startseite {
-    margin: 0;
-    padding: 30px 5%;
     background-color: var(--beige);
     color: var(--schwarz);
     font-family: var(--schrift-text);
@@ -292,7 +297,6 @@ body.darkmode #darkmode img {
     margin: 30px 0 0;
 }
 
-
 /* DRITTER ABSCHNITT – STECKBRIEF */
 
 .startseite .steckbrief-inhalt {
@@ -300,10 +304,14 @@ body.darkmode #darkmode img {
     justify-content: space-between;
     align-items: center;
     gap: 50px;
+    padding-bottom: 30px;
 }
 
+/* Text links */
+
 .startseite .steckbrief-inhalt div {
-    width: 65%;
+    flex: 1;
+    min-width: 0;
 }
 
 .startseite .steckbrief-inhalt p {
@@ -312,12 +320,16 @@ body.darkmode #darkmode img {
     line-height: 1.8;
 }
 
-.startseite .steckbrief-inhalt img {
-    width: 25%;
-    height: auto;
-    object-fit: contain;
-}
+/* Kamerabild rechts */
 
+.startseite .steckbrief-inhalt img {
+    width: 35%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    transform: rotate(90deg);scale: 2;
+    flex-shrink: 0;
+}
 
 /* FOOTER */
 
@@ -345,5 +357,371 @@ body.darkmode #darkmode img {
 }
 
 .startseite footer a:hover {
+    color: var(--pink);
+}
+
+
+/* JAHRESRÜCKBLICK */
+
+body.seite-jahresrueckblick {
+    background-color: var(--beige);
+    color: var(--schwarz);
+    font-family: var(--schrift-text);
+}
+
+
+/* Link zurück zur Startseite */
+
+.seitenheader .startseite {
+    margin-left: -20px;
+    color: var(--blau);
+    font-size: var(--schrift-normal);
+    font-weight: var(--schrift-fett);
+    text-decoration: none;
+}
+
+.seitenheader .startseite:hover {
+    color: var(--pink);
+}
+
+
+/* Hauptüberschrift */
+
+.seitenheader h1 {
+    color: var(--pink);
+    font-family: var(--schrift-titel);
+    font-size: var(--schrift-gross);
+    font-weight: var(--schrift-extrafett);
+    margin: 25px 0;
+}
+
+
+/* Blaue Box um jedes Jahr */
+
+.jahresbox {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--abstand-mittel);
+    border: var(--rahmen);
+    border-radius: var(--radius-gross);
+    padding: var(--abstand-mittel);
+    margin-bottom: var(--abstand-mittel);
+}
+
+
+/* Jahreszahl vertikal */
+
+.jahreszahl {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    color: var(--pink);
+    font-family: var(--schrift-text);
+    font-size: 65px;
+    font-weight: var(--schrift-fett);
+    letter-spacing: 20px;
+    margin: 0;
+    text-shadow: var(--schatten-titel);
+}
+
+
+/* Bilder in vier Spalten und drei Reihen */
+
+.fotogrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--abstand-mittel);
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* Gestaltung der einzelnen Bilder */
+
+.fotogrid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-mittel);
+}
+
+
+/* Footer */
+
+.seite-jahresrueckblick footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--dunkelpink);
+    margin-top: 50px;
+}
+
+.seite-jahresrueckblick footer small {
+    font-size: var(--schrift-klein);
+}
+
+.seite-jahresrueckblick footer nav {
+    display: flex;
+    gap: var(--abstand-gross);
+}
+
+.seite-jahresrueckblick footer a {
+    color: var(--dunkelpink);
+    font-size: var(--schrift-mittel);
+    text-decoration: none;
+}
+
+.seite-jahresrueckblick footer a:hover {
+    color: var(--pink);
+}
+
+/* FILMWELT */
+
+body.seite-film {
+    margin: 0;
+    padding: 30px 70px;
+    background-color: var(--beige);
+    color: var(--schwarz);
+    font-family: var(--schrift-text);
+}
+
+
+/* FILMTITEL */
+
+.filmabschnitt h2 {
+    color: var(--dunkelpink);
+    font-family: var(--schrift-text);
+    font-size: 30px;
+    font-weight: normal;
+    margin: 30px 0 20px;
+}
+
+
+/* ANORDNUNG FILMROLLE UND FOTOS */
+
+.film-inhalt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+
+/* FILMROLLE LINKS */
+
+.filmrolle {
+    width: 45%;
+    height: auto;
+    object-fit: contain;
+}
+
+
+/* FOTOGALERIE RECHTS */
+
+.filmgalerie {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: var(--abstand-klein);
+    width: 50%;
+    aspect-ratio: 1.4 / 1;
+    min-width: 0;
+}
+
+
+/* EINZELNE FOTOS */
+
+.filmgalerie img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    border-radius: var(--radius-mittel);
+}
+
+
+/* ZWEI QUERFORMATIGE BILDER LINKS */
+
+.filmgalerie img:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.filmgalerie img:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+
+/* HOCHFORMATIGES BILD RECHTS */
+
+.filmgalerie .hochformat {
+    grid-column: 2;
+    grid-row: 1 / 3;
+}
+
+
+/* BESCHREIBUNGSTEXT */
+
+.filmabschnitt p {
+    font-size: var(--schrift-normal);
+    line-height: var(--zeilenabstand);
+    margin: 30px 0 20px;
+}
+
+
+/* BLAUE TRENNLINIEN */
+
+.seite-film hr {
+    border: none;
+    border-top: var(--trennlinie);
+    margin: 30px 0;
+}
+
+
+/* FOOTER */
+
+.seite-film footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--dunkelpink);
+    margin-top: 60px;
+}
+
+.seite-film footer small {
+    font-size: var(--schrift-klein);
+}
+
+.seite-film footer nav {
+    display: flex;
+    gap: var(--abstand-gross);
+}
+
+.seite-film footer a {
+    color: var(--dunkelpink);
+    font-size: var(--schrift-mittel);
+    text-decoration: none;
+}
+
+.seite-film footer a:hover {
+    color: var(--pink);
+}
+
+/* STECKBRIEF */
+
+body.seite-steckbrief {
+    margin: 0;
+    padding: 30px 70px 10px;
+    background-color: var(--beige);
+    color: var(--schwarz);
+    font-family: var(--schrift-text);
+}
+
+
+/* STARTSEITEN-LINK */
+
+.seite-steckbrief .seitenheader .startseite {
+    display: inline-block;
+    margin-left: -40px;
+    color: var(--blau);
+    font-size: var(--schrift-normal);
+    font-weight: var(--schrift-fett);
+}
+
+
+/* HAUPTTITEL */
+
+.seite-steckbrief h1 {
+    color: var(--pink);
+    font-family: var(--schrift-titel);
+    font-size: var(--schrift-gross);
+    font-weight: var(--schrift-extrafett);
+    margin: 25px 0;
+}
+
+
+/* ANORDNUNG TEXT UND KAMERA */
+
+.kamera-steckbrief {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+    padding-bottom: 30px;
+}
+
+
+/* KAMERADATEN LINKS */
+
+.kamera-daten {
+    flex: 1;
+    min-width: 0;
+}
+
+.kamera-daten section {
+    margin-bottom: var(--abstand-gross);
+}
+
+
+/* ZWISCHENÜBERSCHRIFTEN */
+
+.kamera-daten h3 {
+    color: var(--dunkelpink);
+    font-family: var(--schrift-text);
+    font-size: 30px;
+    font-weight: normal;
+    margin: 20px 0 10px;
+}
+
+
+/* BESCHREIBUNGSTEXT */
+
+.kamera-daten p {
+    font-size: var(--schrift-normal);
+    line-height: var(--zeilenabstand);
+    margin: 0;
+}
+
+
+/* KAMERABILD RECHTS */
+
+.seite-steckbrief .kamera-oben {
+    width: 35%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    transform: rotate(90deg);scale:2;
+    flex-shrink: 0;
+}
+
+
+/* FOOTER */
+
+.seite-steckbrief footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--dunkelpink);
+    margin-top: 20px;
+    padding-bottom: 0;
+}
+
+.seite-steckbrief footer small {
+    font-size: var(--schrift-klein);
+}
+
+.seite-steckbrief footer nav {
+    display: flex;
+    gap: var(--abstand-gross);
+}
+
+.seite-steckbrief footer a {
+    color: var(--dunkelpink);
+    font-size: var(--schrift-mittel);
+    text-decoration: none;
+}
+
+.seite-steckbrief footer a:hover {
     color: var(--pink);
 }
