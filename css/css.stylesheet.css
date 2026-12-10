@@ -45,7 +45,7 @@
     /* Schatten */
     --schatten-button: 2px 3px 5px #00000020;
     --schatten-titel: 4px 4px 8px #FF008050;
-    --schatten-bild: 5px 8px 8px #00000030;
+    --schatten-bild: 5px 8px 8px #00000050;
 }
 
 
@@ -71,6 +71,7 @@
          background-color: var(--beige);
          color: var(--schwarz);
          font-family: var(--schrift-text);
+         padding-bottom: 10px;
      }
 
      a {
@@ -92,6 +93,7 @@ body.startseite {
     background-color: var(--beige);
     color: var(--schwarz);
     font-family: var(--schrift-text);
+    overflow-x: hidden;
 }
 
 
@@ -118,7 +120,10 @@ body.startseite {
 }
 
 .startseite .stern {
-    font-size: inherit;
+    font-size: 1.5em;
+    vertical-align: baseline;
+    position: relative;
+    top: -0.5px;
 }
 
 
@@ -138,13 +143,15 @@ body.startseite {
 
 #darkmode img {
     width: 45px;
-    transition: transform 0.3s ease;
-    filter: invert(19%) sepia(100%) saturate(7000%)
-    hue-rotate(235deg);
+    transition: transform 0.3s ease, filter 0.3s ease;
+    filter: brightness(0) saturate(100%) invert(19%)
+    sepia(100%) saturate(7000%) hue-rotate(235deg);
 }
 
 body.darkmode #darkmode img {
     transform: rotate(180deg);
+    filter: brightness(0) saturate(100%) invert(61%)
+    sepia(48%) saturate(1260%) hue-rotate(197deg);
 }
 
 
@@ -169,6 +176,10 @@ body.darkmode #darkmode img {
 
 .startseite header nav a:hover {
     color: var(--pink);
+}
+
+.startseite nav .stern {
+    margin-left: 8px;
 }
 
 
@@ -329,6 +340,8 @@ body.darkmode #darkmode img {
     object-fit: contain;
     transform: rotate(90deg);scale: 2;
     flex-shrink: 0;
+    pointer-events: none;
+    overflow: hidden;
 }
 
 /* FOOTER */
@@ -338,7 +351,7 @@ body.darkmode #darkmode img {
     justify-content: space-between;
     align-items: center;
     color: var(--dunkelpink);
-    margin-top: 70px;
+    margin-top: 50px;
 }
 
 .startseite footer small {
@@ -483,6 +496,7 @@ body.seite-film {
     background-color: var(--beige);
     color: var(--schwarz);
     font-family: var(--schrift-text);
+    overflow-x: hidden;
 }
 
 
@@ -586,7 +600,7 @@ body.seite-film {
     justify-content: space-between;
     align-items: center;
     color: var(--dunkelpink);
-    margin-top: 60px;
+    margin-top: 50px;
 }
 
 .seite-film footer small {
@@ -616,6 +630,7 @@ body.seite-steckbrief {
     background-color: var(--beige);
     color: var(--schwarz);
     font-family: var(--schrift-text);
+    overflow-x: hidden;
 }
 
 
@@ -724,4 +739,353 @@ body.seite-steckbrief {
 
 .seite-steckbrief footer a:hover {
     color: var(--pink);
+}
+
+
+/* ÜBER MICH */
+
+body.seite-uebermich {
+    margin: 0;
+    padding: 30px 70px 10px;
+    background-color: var(--beige);
+    color: var(--schwarz);
+    font-family: var(--schrift-text);
+    overflow-x: hidden;
+}
+
+
+/* HAUPTÜBERSCHRIFT */
+
+.seite-uebermich h2 {
+    color: var(--pink);
+    font-family: var(--schrift-titel);
+    font-size: var(--schrift-gross);
+    font-weight: var(--schrift-extrafett);
+    margin: 25px 0;
+}
+
+
+/* ZWEI SPALTEN */
+
+.uebermich-inhalt {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+
+/* BILDER */
+
+.uebermich-inhalt img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-gross);
+}
+
+
+/* TEXTE */
+
+.uebermich-inhalt p {
+    font-size: var(--schrift-normal);
+    line-height: var(--zeilenabstand);
+}
+
+
+/* ABSTAND ZWISCHEN TEXT UND BILD */
+
+.spalte-links p {
+    margin: 20px 0 0;
+}
+
+.spalte-rechts p {
+    margin: 0 0 20px;
+}
+
+
+/* FOOTER */
+
+.seite-uebermich footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--dunkelpink);
+    margin-top: 50px;
+}
+
+.seite-uebermich footer small {
+    font-size: var(--schrift-klein);
+}
+
+.seite-uebermich footer nav {
+    display: flex;
+    gap: var(--abstand-gross);
+}
+
+.seite-uebermich footer a {
+    color: var(--dunkelpink);
+    font-size: var(--schrift-mittel);
+    text-decoration: none;
+}
+
+.seite-uebermich footer a:hover {
+    color: var(--pink);
+}
+
+
+/* BLAUER RAHMEN UM AKTIVE UNTERSEITE */
+
+.seite-uebermich footer .aktiv {
+    border: var(--rahmen);
+    border-radius: var(--radius-button);
+    padding: 3px 10px;
+}
+
+
+/* IMPRESSUM */
+
+body.seite-impressum {
+    margin: 0;
+    padding: 30px 70px 10px;
+    background-color: var(--beige);
+    color: var(--schwarz);
+    font-family: var(--schrift-text);
+    overflow-x: hidden;
+}
+
+
+/* HAUPTÜBERSCHRIFT */
+
+.seite-impressum h1 {
+    color: var(--pink);
+    font-family: var(--schrift-titel);
+    font-size: var(--schrift-gross);
+    font-weight: var(--schrift-extrafett);
+    margin: 25px 0;
+}
+
+
+/* TEXTABSCHNITTE */
+
+.impressum-inhalt section {
+    margin-bottom: var(--abstand-gross);
+}
+
+
+/* ZWISCHENÜBERSCHRIFTEN */
+
+.impressum-inhalt h3 {
+    color: var(--dunkelpink);
+    font-size: 30px;
+    font-weight: normal;
+    margin: 0 0 10px;
+}
+
+
+/* FLIESSTEXT */
+
+.impressum-inhalt p {
+    font-size: var(--schrift-normal);
+    line-height: var(--zeilenabstand);
+    margin: 0;
+}
+
+
+/* E-MAIL */
+
+.impressum-inhalt a {
+    color: var(--schwarz);
+    text-decoration: none;
+}
+
+.impressum-inhalt a:hover {
+    color: var(--pink);
+}
+
+
+/* FOOTER */
+
+.seite-impressum footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--dunkelpink);
+    margin-top: 40px;
+}
+
+.seite-impressum footer small {
+    font-size: var(--schrift-klein);
+}
+
+.seite-impressum footer nav {
+    display: flex;
+    align-items: center;
+    gap: var(--abstand-gross);
+}
+
+.seite-impressum footer a {
+    color: var(--dunkelpink);
+    font-size: var(--schrift-mittel);
+    text-decoration: none;
+}
+
+.seite-impressum footer a:hover {
+    color: var(--pink);
+}
+
+
+/* BLAUER RAHMEN UM IMPRESSUM */
+
+.seite-impressum footer .aktiv {
+    border: var(--rahmen);
+    border-radius: var(--radius-button);
+    padding: 3px 10px;
+}
+
+/* KONTAKT */
+
+body.seite-kontakt {
+    margin: 0;
+    padding: 30px 70px 10px;
+    background-color: var(--beige);
+    color: var(--schwarz);
+    font-family: var(--schrift-text);
+    overflow-x: hidden;
+
+}
+
+
+/* HAUPTÜBERSCHRIFT */
+
+.seite-kontakt h1 {
+    color: var(--pink);
+    font-family: var(--schrift-titel);
+    font-size: var(--schrift-gross);
+    font-weight: var(--schrift-extrafett);
+    margin: 25px 0;
+}
+
+
+/* HELLBLAUE KONTAKTBOX */
+
+.kontaktbox {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    background-color: #C5D5F8;
+    border: var(--rahmen);
+    border-radius: var(--radius-gross);
+    padding: 30px 40px;
+}
+
+
+/* TEXT LINKS */
+
+.kontakttext p {
+    font-size: var(--schrift-normal);
+    line-height: var(--zeilenabstand);
+    margin: 0 0 30px;
+}
+
+
+/* FORMULAR RECHTS */
+
+.kontaktformular {
+    display: flex;
+    flex-direction: column;
+    pointer-events: none;
+}
+
+
+/* BESCHRIFTUNGEN */
+
+.kontaktformular label {
+    font-size: var(--schrift-normal);
+    margin: 10px 15px 5px;
+}
+
+
+/* EINGABEFELDER */
+
+.kontaktformular input,
+.kontaktformular textarea {
+    width: 100%;
+    background-color: transparent;
+    border: var(--rahmen);
+    border-radius: var(--radius-mittel);
+    padding: 10px 15px;
+    font-family: var(--schrift-text);
+    font-size: var(--schrift-normal);
+    color: var(--schwarz);
+    resize: none;
+}
+
+
+/* ABSCHICKEN-BUTTON */
+
+.kontaktformular .button {
+    align-self: flex-end;
+    background-color: var(--blau);
+    color: var(--beige);
+    font-family: var(--schrift-text);
+    font-size: var(--schrift-normal);
+    font-weight: var(--schrift-fett);
+    border: none;
+    border-radius: var(--radius-button);
+    padding: 8px 15px;
+    margin-top: 10px;
+    pointer-events: auto;
+    cursor: pointer;
+    box-shadow: var(--schatten-button);
+}
+
+.kontaktformular .button:hover {
+    background-color: var(--pink);
+}
+
+
+/* FOOTER */
+
+.seite-kontakt footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--dunkelpink);
+    margin-top: 120px;
+}
+
+.seite-kontakt footer small {
+    font-size: var(--schrift-klein);
+}
+
+.seite-kontakt footer nav {
+    display: flex;
+    align-items: center;
+    gap: var(--abstand-gross);
+}
+
+.seite-kontakt footer a {
+    color: var(--dunkelpink);
+    font-size: var(--schrift-mittel);
+    text-decoration: none;
+}
+
+.seite-kontakt footer a:hover {
+    color: var(--pink);
+}
+
+
+/* BLAUER RAHMEN UM KONTAKT */
+
+.seite-kontakt footer .aktiv {
+    border: var(--rahmen);
+    border-radius: var(--radius-button);
+    padding: 3px 10px;
+}
+
+
+/* KONTAKTBOX IM DARKMODE */
+
+body.darkmode .kontaktbox {
+    background-color: #28334D;
 }
