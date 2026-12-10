@@ -1,3 +1,5 @@
+/* 01 – VARIABLEN */
+
 :root {
 
     /* Farben */
@@ -49,85 +51,19 @@
 }
 
 
-     body.darkmode {
-         --beige: #181818;
-         --schwarz: #FAF4E9;
-         --blau: #8094FF;
-         --pink: #FF66B1;
-         --dunkelpink: #FF66B1;
-     }
+/* 02 – DARKMODE */
 
-     * {
-         box-sizing: border-box;
-     }
+/* Darkmode-Farben */
 
-     html {
-         scroll-behavior: smooth;
-     }
-
-     body {
-         margin: 0;
-         padding: 30px 3% 10px;
-         background-color: var(--beige);
-         color: var(--schwarz);
-         font-family: var(--schrift-text);
-         padding-bottom: 10px;
-     }
-
-     a {
-         text-decoration: none;
-     }
-
-     img {
-         background-color: transparent;
-     }
-
-    .seitenheader .startseite {
-        display: inline-block;
-        margin-left: -40px;
-    }
-
-/* STARTSEITE */
-
-body.startseite {
-    background-color: var(--beige);
-    color: var(--schwarz);
-    font-family: var(--schrift-text);
-    overflow-x: hidden;
+body.darkmode {
+    --beige: #181818;
+    --schwarz: #FAF4E9;
+    --blau: #8094FF;
+    --pink: #FF66B1;
+    --dunkelpink: #FF66B1;
 }
 
-
-/* HEADER */
-
-.startseite header {
-    display: grid;
-    grid-template-columns: 1fr 2fr 1fr;
-    align-items: center;
-}
-
-.startseite .logo {
-    color: var(--pink);
-    font-size: var(--schrift-mittel);
-    text-decoration: none;
-}
-
-.startseite h1 {
-    color: var(--pink);
-    font-size: var(--schrift-haupttitel);
-    text-align: center;
-    margin: 0 0 20px;
-    text-shadow: var(--schatten-titel);
-}
-
-.startseite .stern {
-    font-size: 1.5em;
-    vertical-align: baseline;
-    position: relative;
-    top: -0.5px;
-}
-
-
-/* DARKMODE BUTTON */
+/* Darkmode-Button */
 
 #darkmode {
     display: flex;
@@ -154,8 +90,325 @@ body.darkmode #darkmode img {
     sepia(48%) saturate(1260%) hue-rotate(197deg);
 }
 
+/* Kontaktbox im Darkmode */
 
-/* NAVIGATIONSLEISTE */
+body.darkmode .kontaktbox {
+    background-color: #28334D;
+}
+
+
+/* 03 – BODY UND GRUNDEINSTELLUNGEN */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 30px 3% 10px;
+    background-color: var(--beige);
+    color: var(--schwarz);
+    font-family: var(--schrift-text);
+    padding-bottom: 10px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    background-color: transparent;
+}
+
+
+/* 04 – HAUPTÜBERSCHRIFTEN DER UNTERSEITEN */
+
+.seitenheader h1 {
+    color: var(--pink);
+    font-family: var(--schrift-titel);
+    font-size: var(--schrift-gross);
+    font-weight: var(--schrift-extrafett);
+    margin: 25px 0;
+}
+
+.seite-steckbrief h1 {
+    color: var(--pink);
+    font-family: var(--schrift-titel);
+    font-size: var(--schrift-gross);
+    font-weight: var(--schrift-extrafett);
+    margin: 25px 0;
+}
+
+.seite-uebermich h1{
+    color: var(--pink);
+    font-family: var(--schrift-titel);
+    font-size: var(--schrift-gross);
+    font-weight: var(--schrift-extrafett);
+    margin: 25px 0;
+}
+
+.seite-impressum h1 {
+    color: var(--pink);
+    font-family: var(--schrift-titel);
+    font-size: var(--schrift-gross);
+    font-weight: var(--schrift-extrafett);
+    margin: 25px 0;
+}
+
+.seite-kontakt h1 {
+    color: var(--pink);
+    font-family: var(--schrift-titel);
+    font-size: var(--schrift-gross);
+    font-weight: var(--schrift-extrafett);
+    margin: 25px 0;
+}
+
+
+/* 05 – ZWISCHENÜBERSCHRIFTEN */
+
+.impressum-inhalt h2 {
+    color: var(--dunkelpink);
+    font-size: 30px;
+    font-weight: normal;
+    margin: 0 0 10px;
+}
+
+/* Filmwelt */
+
+.filmabschnitt h2 {
+    color: var(--dunkelpink);
+    font-family: var(--schrift-text);
+    font-size: 30px;
+    font-weight: normal;
+    margin: 30px 0 20px;
+}
+
+/* Steckbrief */
+
+.kamera-daten h3 {
+    color: var(--dunkelpink);
+    font-family: var(--schrift-text);
+    font-size: 30px;
+    font-weight: normal;
+    margin: 20px 0 10px;
+}
+
+/* Impressum */
+
+.impressum-inhalt h3 {
+    color: var(--dunkelpink);
+    font-size: 30px;
+    font-weight: normal;
+    margin: 0 0 10px;
+}
+
+
+/* 06 – FLIESSTEXTE */
+
+p {
+    font-size: var(--schrift-normal);
+    line-height: var(--zeilenabstand);
+}
+
+
+/* 07 – BUTTONS */
+
+/* Startseite */
+
+.startseite .button {
+    display: inline-block;
+    background-color: var(--blau);
+    color: var(--beige);
+    font-size: var(--schrift-normal);
+    font-weight: var(--schrift-fett);
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: var(--radius-button);
+    box-shadow: var(--schatten-button);
+}
+
+.startseite .button:hover {
+    background-color: var(--pink);
+}
+
+/* Kontaktformular */
+
+.kontaktformular .button {
+    align-self: flex-end;
+    background-color: var(--blau);
+    color: var(--beige);
+    font-family: var(--schrift-text);
+    font-size: var(--schrift-normal);
+    font-weight: var(--schrift-fett);
+    border: none;
+    border-radius: var(--radius-button);
+    padding: 8px 15px;
+    margin-top: 10px;
+    pointer-events: auto;
+    cursor: pointer;
+    box-shadow: var(--schatten-button);
+}
+
+.kontaktformular .button:hover {
+    background-color: var(--pink);
+}
+
+
+/* 08 – STARTSEITEN-LINK */
+
+.seitenheader .startseite {
+    display: inline-block;
+    margin-left: -20px;
+    color: var(--blau);
+    font-size: var(--schrift-normal);
+    font-weight: var(--schrift-fett);
+    text-decoration: none;
+}
+
+.seitenheader .startseite:hover {
+    color: var(--pink);
+}
+
+
+/* 09 – ALLGEMEINE ANORDNUNGEN */
+
+/* Startseite – Steckbrief */
+
+.startseite .steckbrief-inhalt {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+    padding-bottom: 30px;
+}
+
+/* Anordnung Text und Kamera */
+
+.startseite .steckbrief-inhalt {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+    min-height: 520px;
+    padding-bottom: 30px;
+}
+
+/* Filmrolle und Fotos */
+
+.film-inhalt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+/* Steckbrief – Text und Kamera */
+
+.kamera-steckbrief {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+    padding-bottom: 0;
+}
+
+
+/* 10 – FOOTER */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--dunkelpink);
+    position: relative;
+    margin-top: 60px;
+    margin-bottom: 0;
+    padding-bottom: 20px;
+}
+
+footer small {
+    font-size: var(--schrift-klein);
+}
+
+footer nav {
+    display: flex;
+    gap: var(--abstand-gross);
+}
+
+footer a {
+    color: var(--dunkelpink);
+    font-size: var(--schrift-mittel);
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: var(--pink);
+}
+
+/* Aktive Unterseite im Footer */
+
+footer .aktiv {
+    border: var(--rahmen);
+    border-radius: var(--radius-button);
+    padding: 3px 10px;
+}
+
+/* Aktive Unterseite – Impressum */
+
+.seite-impressum footer .aktiv {
+    border: var(--rahmen);
+    border-radius: var(--radius-button);
+    padding: 3px 10px;
+}
+
+/* Footer – Kontakt */
+
+.seite-kontakt footer {
+    margin-top: auto;
+}
+
+
+/* 11 – STARTSEITE */
+
+/* Header */
+
+.startseite header {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    align-items: center;
+}
+
+.startseite .logo {
+    color: var(--pink);
+    font-size: var(--schrift-mittel);
+    text-decoration: none;
+}
+
+/* Haupttitel */
+
+.startseite h1 {
+    color: var(--pink);
+    font-size: var(--schrift-haupttitel);
+    text-align: center;
+    margin: 0 0 20px;
+    text-shadow: var(--schatten-titel);
+}
+
+.startseite .stern {
+    font-size: 1.5em;
+    vertical-align: baseline;
+    position: relative;
+    top: -0.5px;
+}
+
+/* Navigationsleiste */
 
 .startseite header nav {
     grid-column: 1 / -1;
@@ -182,8 +435,7 @@ body.darkmode #darkmode img {
     margin-left: 8px;
 }
 
-
-/* ÜBERSCHRIFTEN */
+/* Überschriften */
 
 .startseite h2 {
     color: var(--pink);
@@ -194,35 +446,7 @@ body.darkmode #darkmode img {
     margin: 40px 0 30px;
 }
 
-
-/* TEXTE */
-
-.startseite main p {
-    font-size: var(--schrift-normal);
-    line-height: var(--zeilenabstand);
-}
-
-
-/* BLAUE BUTTONS */
-
-.startseite .button {
-    display: inline-block;
-    background-color: var(--blau);
-    color: var(--beige);
-    font-size: var(--schrift-normal);
-    font-weight: var(--schrift-fett);
-    text-decoration: none;
-    padding: 10px 20px;
-    border-radius: var(--radius-button);
-    box-shadow: var(--schatten-button);
-}
-
-.startseite .button:hover {
-    background-color: var(--pink);
-}
-
-
-/* ERSTER ABSCHNITT – KAMERA */
+/* Erster Abschnitt – Kamera */
 
 .startseite .hero {
     display: flex;
@@ -244,13 +468,14 @@ body.darkmode #darkmode img {
     line-height: 1.2;
 }
 
+/* Jahresrückblick */
+
 .startseite .jahresrueckblick p {
     text-align: center;
     margin: 20px 0 30px;
 }
 
-
-/* RUNDE FOTOS */
+/* Runde Fotos */
 
 .startseite .galerie {
     display: flex;
@@ -265,8 +490,7 @@ body.darkmode #darkmode img {
     border-radius: var(--radius-kreis);
 }
 
-
-/* BLAUE TRENNLINIEN */
+/* Blaue Trennlinien */
 
 .startseite .jahresrueckblick,
 .startseite .filmwelt {
@@ -278,8 +502,7 @@ body.darkmode #darkmode img {
     display: none;
 }
 
-
-/* ZWEITER ABSCHNITT – FILMWELT */
+/* Zweiter Abschnitt – Filmwelt */
 
 .startseite .filmwelt {
     text-align: center;
@@ -308,106 +531,19 @@ body.darkmode #darkmode img {
     margin: 30px 0 0;
 }
 
-/* DRITTER ABSCHNITT – STECKBRIEF */
-
-.startseite .steckbrief-inhalt {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 50px;
-    padding-bottom: 30px;
-}
-
-/* Text links */
-
-.startseite .steckbrief-inhalt div {
-    flex: 1;
-    min-width: 0;
-}
-
-.startseite .steckbrief-inhalt p {
-    text-align: left;
-    margin-top: 0;
-    line-height: 1.8;
-}
-
-/* Kamerabild rechts */
+/* Dritter Abschnitt – Steckbrief: Kamerabild rechts */
 
 .startseite .steckbrief-inhalt img {
     width: 35%;
     height: auto;
-    aspect-ratio: 1 / 1;
     object-fit: contain;
-    transform: rotate(90deg);scale: 2;
+    transform: rotate(90deg) scale(1.6);
     flex-shrink: 0;
     pointer-events: none;
-    overflow: hidden;
-}
-
-/* FOOTER */
-
-.startseite footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: var(--dunkelpink);
-    margin-top: 50px;
-}
-
-.startseite footer small {
-    font-size: var(--schrift-klein);
-}
-
-.startseite footer nav {
-    display: flex;
-    gap: var(--abstand-gross);
-}
-
-.startseite footer a {
-    color: var(--dunkelpink);
-    font-size: var(--schrift-mittel);
-    text-decoration: none;
-}
-
-.startseite footer a:hover {
-    color: var(--pink);
 }
 
 
-/* JAHRESRÜCKBLICK */
-
-body.seite-jahresrueckblick {
-    background-color: var(--beige);
-    color: var(--schwarz);
-    font-family: var(--schrift-text);
-}
-
-
-/* Link zurück zur Startseite */
-
-.seitenheader .startseite {
-    margin-left: -20px;
-    color: var(--blau);
-    font-size: var(--schrift-normal);
-    font-weight: var(--schrift-fett);
-    text-decoration: none;
-}
-
-.seitenheader .startseite:hover {
-    color: var(--pink);
-}
-
-
-/* Hauptüberschrift */
-
-.seitenheader h1 {
-    color: var(--pink);
-    font-family: var(--schrift-titel);
-    font-size: var(--schrift-gross);
-    font-weight: var(--schrift-extrafett);
-    margin: 25px 0;
-}
-
+/* 12 – JAHRESRÜCKBLICK */
 
 /* Blaue Box um jedes Jahr */
 
@@ -420,7 +556,6 @@ body.seite-jahresrueckblick {
     padding: var(--abstand-mittel);
     margin-bottom: var(--abstand-mittel);
 }
-
 
 /* Jahreszahl vertikal */
 
@@ -436,7 +571,6 @@ body.seite-jahresrueckblick {
     text-shadow: var(--schatten-titel);
 }
 
-
 /* Bilder in vier Spalten und drei Reihen */
 
 .fotogrid {
@@ -446,7 +580,6 @@ body.seite-jahresrueckblick {
     width: 100%;
     min-width: 0;
 }
-
 
 /* Gestaltung der einzelnen Bilder */
 
@@ -459,69 +592,9 @@ body.seite-jahresrueckblick {
 }
 
 
-/* Footer */
+/* 13 – FILMWELT */
 
-.seite-jahresrueckblick footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: var(--dunkelpink);
-    margin-top: 50px;
-}
-
-.seite-jahresrueckblick footer small {
-    font-size: var(--schrift-klein);
-}
-
-.seite-jahresrueckblick footer nav {
-    display: flex;
-    gap: var(--abstand-gross);
-}
-
-.seite-jahresrueckblick footer a {
-    color: var(--dunkelpink);
-    font-size: var(--schrift-mittel);
-    text-decoration: none;
-}
-
-.seite-jahresrueckblick footer a:hover {
-    color: var(--pink);
-}
-
-/* FILMWELT */
-
-body.seite-film {
-    margin: 0;
-    padding: 30px 70px;
-    background-color: var(--beige);
-    color: var(--schwarz);
-    font-family: var(--schrift-text);
-    overflow-x: hidden;
-}
-
-
-/* FILMTITEL */
-
-.filmabschnitt h2 {
-    color: var(--dunkelpink);
-    font-family: var(--schrift-text);
-    font-size: 30px;
-    font-weight: normal;
-    margin: 30px 0 20px;
-}
-
-
-/* ANORDNUNG FILMROLLE UND FOTOS */
-
-.film-inhalt {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 50px;
-}
-
-
-/* FILMROLLE LINKS */
+/* Filmrolle links */
 
 .filmrolle {
     width: 45%;
@@ -529,8 +602,7 @@ body.seite-film {
     object-fit: contain;
 }
 
-
-/* FOTOGALERIE RECHTS */
+/* Fotogalerie rechts */
 
 .filmgalerie {
     display: grid;
@@ -542,8 +614,7 @@ body.seite-film {
     min-width: 0;
 }
 
-
-/* EINZELNE FOTOS */
+/* Einzelne Fotos */
 
 .filmgalerie img {
     width: 100%;
@@ -553,8 +624,7 @@ body.seite-film {
     border-radius: var(--radius-mittel);
 }
 
-
-/* ZWEI QUERFORMATIGE BILDER LINKS */
+/* Zwei querformatige Bilder links */
 
 .filmgalerie img:nth-child(1) {
     grid-column: 1;
@@ -566,25 +636,14 @@ body.seite-film {
     grid-row: 2;
 }
 
-
-/* HOCHFORMATIGES BILD RECHTS */
+/* Hochformatiges Bild rechts */
 
 .filmgalerie .hochformat {
     grid-column: 2;
     grid-row: 1 / 3;
 }
 
-
-/* BESCHREIBUNGSTEXT */
-
-.filmabschnitt p {
-    font-size: var(--schrift-normal);
-    line-height: var(--zeilenabstand);
-    margin: 30px 0 20px;
-}
-
-
-/* BLAUE TRENNLINIEN */
+/* Blaue Trennlinien */
 
 .seite-film hr {
     border: none;
@@ -593,81 +652,15 @@ body.seite-film {
 }
 
 
-/* FOOTER */
+/* 14 – STECKBRIEF */
 
-.seite-film footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: var(--dunkelpink);
-    margin-top: 50px;
+/* Letzter Datenabschnitt */
+
+.kamera-daten section:last-child {
+    margin-bottom: 0;
 }
 
-.seite-film footer small {
-    font-size: var(--schrift-klein);
-}
-
-.seite-film footer nav {
-    display: flex;
-    gap: var(--abstand-gross);
-}
-
-.seite-film footer a {
-    color: var(--dunkelpink);
-    font-size: var(--schrift-mittel);
-    text-decoration: none;
-}
-
-.seite-film footer a:hover {
-    color: var(--pink);
-}
-
-/* STECKBRIEF */
-
-body.seite-steckbrief {
-    margin: 0;
-    padding: 30px 70px 10px;
-    background-color: var(--beige);
-    color: var(--schwarz);
-    font-family: var(--schrift-text);
-    overflow-x: hidden;
-}
-
-
-/* STARTSEITEN-LINK */
-
-.seite-steckbrief .seitenheader .startseite {
-    display: inline-block;
-    margin-left: -40px;
-    color: var(--blau);
-    font-size: var(--schrift-normal);
-    font-weight: var(--schrift-fett);
-}
-
-
-/* HAUPTTITEL */
-
-.seite-steckbrief h1 {
-    color: var(--pink);
-    font-family: var(--schrift-titel);
-    font-size: var(--schrift-gross);
-    font-weight: var(--schrift-extrafett);
-    margin: 25px 0;
-}
-
-
-/* ANORDNUNG TEXT UND KAMERA */
-
-.kamera-steckbrief {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 50px;
-    padding-bottom: 30px;
-}
-
-
-/* KAMERADATEN LINKS */
+/* Kameradaten links */
 
 .kamera-daten {
     flex: 1;
@@ -678,94 +671,22 @@ body.seite-steckbrief {
     margin-bottom: var(--abstand-gross);
 }
 
-
-/* ZWISCHENÜBERSCHRIFTEN */
-
-.kamera-daten h3 {
-    color: var(--dunkelpink);
-    font-family: var(--schrift-text);
-    font-size: 30px;
-    font-weight: normal;
-    margin: 20px 0 10px;
-}
-
-
-/* BESCHREIBUNGSTEXT */
-
-.kamera-daten p {
-    font-size: var(--schrift-normal);
-    line-height: var(--zeilenabstand);
-    margin: 0;
-}
-
-
-/* KAMERABILD RECHTS */
+/* Kamerabild rechts */
 
 .seite-steckbrief .kamera-oben {
     width: 35%;
     height: auto;
-    aspect-ratio: 1 / 1;
+    max-height: 550px;
     object-fit: contain;
-    transform: rotate(90deg);scale:2;
     flex-shrink: 0;
+    display: block;
+    transform: translateY(-30px) rotate(90deg) scale(1.8);
 }
 
 
-/* FOOTER */
+/* 15 – ÜBER MICH */
 
-.seite-steckbrief footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: var(--dunkelpink);
-    margin-top: 20px;
-    padding-bottom: 0;
-}
-
-.seite-steckbrief footer small {
-    font-size: var(--schrift-klein);
-}
-
-.seite-steckbrief footer nav {
-    display: flex;
-    gap: var(--abstand-gross);
-}
-
-.seite-steckbrief footer a {
-    color: var(--dunkelpink);
-    font-size: var(--schrift-mittel);
-    text-decoration: none;
-}
-
-.seite-steckbrief footer a:hover {
-    color: var(--pink);
-}
-
-
-/* ÜBER MICH */
-
-body.seite-uebermich {
-    margin: 0;
-    padding: 30px 70px 10px;
-    background-color: var(--beige);
-    color: var(--schwarz);
-    font-family: var(--schrift-text);
-    overflow-x: hidden;
-}
-
-
-/* HAUPTÜBERSCHRIFT */
-
-.seite-uebermich h2 {
-    color: var(--pink);
-    font-family: var(--schrift-titel);
-    font-size: var(--schrift-gross);
-    font-weight: var(--schrift-extrafett);
-    margin: 25px 0;
-}
-
-
-/* ZWEI SPALTEN */
+/* Zwei Spalten */
 
 .uebermich-inhalt {
     display: grid;
@@ -773,8 +694,7 @@ body.seite-uebermich {
     gap: 40px;
 }
 
-
-/* BILDER */
+/* Bilder */
 
 .uebermich-inhalt img {
     display: block;
@@ -783,16 +703,7 @@ body.seite-uebermich {
     border-radius: var(--radius-gross);
 }
 
-
-/* TEXTE */
-
-.uebermich-inhalt p {
-    font-size: var(--schrift-normal);
-    line-height: var(--zeilenabstand);
-}
-
-
-/* ABSTAND ZWISCHEN TEXT UND BILD */
+/* Abstand zwischen Text und Bild */
 
 .spalte-links p {
     margin: 20px 0 0;
@@ -803,95 +714,15 @@ body.seite-uebermich {
 }
 
 
-/* FOOTER */
+/* 16 – IMPRESSUM */
 
-.seite-uebermich footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: var(--dunkelpink);
-    margin-top: 50px;
-}
-
-.seite-uebermich footer small {
-    font-size: var(--schrift-klein);
-}
-
-.seite-uebermich footer nav {
-    display: flex;
-    gap: var(--abstand-gross);
-}
-
-.seite-uebermich footer a {
-    color: var(--dunkelpink);
-    font-size: var(--schrift-mittel);
-    text-decoration: none;
-}
-
-.seite-uebermich footer a:hover {
-    color: var(--pink);
-}
-
-
-/* BLAUER RAHMEN UM AKTIVE UNTERSEITE */
-
-.seite-uebermich footer .aktiv {
-    border: var(--rahmen);
-    border-radius: var(--radius-button);
-    padding: 3px 10px;
-}
-
-
-/* IMPRESSUM */
-
-body.seite-impressum {
-    margin: 0;
-    padding: 30px 70px 10px;
-    background-color: var(--beige);
-    color: var(--schwarz);
-    font-family: var(--schrift-text);
-    overflow-x: hidden;
-}
-
-
-/* HAUPTÜBERSCHRIFT */
-
-.seite-impressum h1 {
-    color: var(--pink);
-    font-family: var(--schrift-titel);
-    font-size: var(--schrift-gross);
-    font-weight: var(--schrift-extrafett);
-    margin: 25px 0;
-}
-
-
-/* TEXTABSCHNITTE */
+/* Textabschnitte */
 
 .impressum-inhalt section {
     margin-bottom: var(--abstand-gross);
 }
 
-
-/* ZWISCHENÜBERSCHRIFTEN */
-
-.impressum-inhalt h3 {
-    color: var(--dunkelpink);
-    font-size: 30px;
-    font-weight: normal;
-    margin: 0 0 10px;
-}
-
-
-/* FLIESSTEXT */
-
-.impressum-inhalt p {
-    font-size: var(--schrift-normal);
-    line-height: var(--zeilenabstand);
-    margin: 0;
-}
-
-
-/* E-MAIL */
+/* E-Mail */
 
 .impressum-inhalt a {
     color: var(--schwarz);
@@ -903,70 +734,9 @@ body.seite-impressum {
 }
 
 
-/* FOOTER */
+/* 17 – KONTAKT */
 
-.seite-impressum footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: var(--dunkelpink);
-    margin-top: 40px;
-}
-
-.seite-impressum footer small {
-    font-size: var(--schrift-klein);
-}
-
-.seite-impressum footer nav {
-    display: flex;
-    align-items: center;
-    gap: var(--abstand-gross);
-}
-
-.seite-impressum footer a {
-    color: var(--dunkelpink);
-    font-size: var(--schrift-mittel);
-    text-decoration: none;
-}
-
-.seite-impressum footer a:hover {
-    color: var(--pink);
-}
-
-
-/* BLAUER RAHMEN UM IMPRESSUM */
-
-.seite-impressum footer .aktiv {
-    border: var(--rahmen);
-    border-radius: var(--radius-button);
-    padding: 3px 10px;
-}
-
-/* KONTAKT */
-
-body.seite-kontakt {
-    margin: 0;
-    padding: 30px 70px 10px;
-    background-color: var(--beige);
-    color: var(--schwarz);
-    font-family: var(--schrift-text);
-    overflow-x: hidden;
-
-}
-
-
-/* HAUPTÜBERSCHRIFT */
-
-.seite-kontakt h1 {
-    color: var(--pink);
-    font-family: var(--schrift-titel);
-    font-size: var(--schrift-gross);
-    font-weight: var(--schrift-extrafett);
-    margin: 25px 0;
-}
-
-
-/* HELLBLAUE KONTAKTBOX */
+/* Hellblaue Kontaktbox */
 
 .kontaktbox {
     display: grid;
@@ -978,17 +748,7 @@ body.seite-kontakt {
     padding: 30px 40px;
 }
 
-
-/* TEXT LINKS */
-
-.kontakttext p {
-    font-size: var(--schrift-normal);
-    line-height: var(--zeilenabstand);
-    margin: 0 0 30px;
-}
-
-
-/* FORMULAR RECHTS */
+/* Formular rechts */
 
 .kontaktformular {
     display: flex;
@@ -996,19 +756,16 @@ body.seite-kontakt {
     pointer-events: none;
 }
 
-
-/* BESCHRIFTUNGEN */
+/* Beschriftungen */
 
 .kontaktformular label {
     font-size: var(--schrift-normal);
     margin: 10px 15px 5px;
 }
 
+/* Eingabefelder */
 
-/* EINGABEFELDER */
-
-.kontaktformular input,
-.kontaktformular textarea {
+.kontaktformular input.kontaktformular textarea {
     width: 100%;
     background-color: transparent;
     border: var(--rahmen);
@@ -1020,72 +777,768 @@ body.seite-kontakt {
     resize: none;
 }
 
+/* 18 – RESPONSIVE DESIGN MOBILE */
 
-/* ABSCHICKEN-BUTTON */
+@media (max-width: 768px) {
 
-.kontaktformular .button {
-    align-self: flex-end;
-    background-color: var(--blau);
-    color: var(--beige);
-    font-family: var(--schrift-text);
-    font-size: var(--schrift-normal);
-    font-weight: var(--schrift-fett);
-    border: none;
-    border-radius: var(--radius-button);
-    padding: 8px 15px;
-    margin-top: 10px;
-    pointer-events: auto;
-    cursor: pointer;
-    box-shadow: var(--schatten-button);
-}
+    /* 18.1 – MOBILE VARIABLEN */
 
-.kontaktformular .button:hover {
-    background-color: var(--pink);
-}
+    :root {
+        --schrift-klein: 12px;
+        --schrift-normal: 14px;
+        --schrift-mittel: 16px;
+        --schrift-gross: 27px;
+        --schrift-haupttitel: 40px;
+        --schrift-zwischentitel: 20px;
+        --schrift-footer: 12px;
+        --schrift-copyright: 11px;
 
+        --seitenabstand: 18px;
+        --abstand-mini: 5px;
+        --abstand-klein: 10px;
+        --abstand-mittel: 20px;
+        --abstand-gross: 30px;
+        --abstand-mobile: 15px;
 
-/* FOOTER */
+        --radius-klein: 10px;
+        --radius-mittel: 20px;
+        --radius-gross: 25px;
+        --radius-button: 30px;
+        --radius-kreis: 50%;
 
-.seite-kontakt footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: var(--dunkelpink);
-    margin-top: 120px;
-}
-
-.seite-kontakt footer small {
-    font-size: var(--schrift-klein);
-}
-
-.seite-kontakt footer nav {
-    display: flex;
-    align-items: center;
-    gap: var(--abstand-gross);
-}
-
-.seite-kontakt footer a {
-    color: var(--dunkelpink);
-    font-size: var(--schrift-mittel);
-    text-decoration: none;
-}
-
-.seite-kontakt footer a:hover {
-    color: var(--pink);
-}
+        --zeilenabstand: 1.6;
+    }
 
 
-/* BLAUER RAHMEN UM KONTAKT */
+    /* 18.2 – ALLGEMEINE GRUNDEINSTELLUNGEN */
 
-.seite-kontakt footer .aktiv {
-    border: var(--rahmen);
-    border-radius: var(--radius-button);
-    padding: 3px 10px;
-}
+    body {
+        padding: 55px var(--seitenabstand) 25px;
+        overflow-x: hidden;
+        min-height: 100vh;
+    }
+
+    img {
+        max-width: 100%;
+    }
 
 
-/* KONTAKTBOX IM DARKMODE */
+    /* ALLGEMEINE FLIESSTEXTE */
 
-body.darkmode .kontaktbox {
-    background-color: #28334D;
+    p,
+    .startseite main p,
+    .startseite .hero p,
+    .startseite .steckbrief-inhalt p,
+    .seite-film .filmabschnitt p,
+    .kamera-daten p,
+    .seite-uebermich .uebermich-inhalt p,
+    .seite-impressum .impressum-inhalt p,
+    .seite-kontakt .kontakttext p {
+        font-size: var(--schrift-normal);
+        line-height: var(--zeilenabstand);
+        overflow-wrap: break-word;
+    }
+
+
+    /* STARTSEITEN-LINK */
+
+    .seitenheader .startseite {
+        margin-left: 0;
+        font-size: var(--schrift-normal);
+    }
+
+
+    /* ALLGEMEINE HAUPTÜBERSCHRIFTEN */
+
+    .seitenheader h1,
+    .seite-jahresrueckblick .seitenheader h1,
+    .seite-film .seitenheader h1,
+    .seite-steckbrief h1,
+    .seite-uebermich h2,
+    .seite-impressum h1,
+    .seite-kontakt h1 {
+        font-size: var(--schrift-gross);
+        color: var(--pink);
+        margin: var(--abstand-mobile) 0 25px;
+    }
+
+    .seite-jahresrueckblick .seitenheader h1,
+    .seite-kontakt h1 {
+        margin: var(--abstand-mobile) 0;
+    }
+
+
+    /* ALLGEMEINE ZWISCHENÜBERSCHRIFTEN */
+
+    .seite-film .filmabschnitt h2,
+    .kamera-daten h3,
+    .seite-impressum .impressum-inhalt h3 {
+        color: var(--dunkelpink);
+        font-family: var(--schrift-text);
+        font-size: var(--schrift-zwischentitel);
+        font-weight: normal;
+        margin: 0 0 var(--abstand-klein);
+    }
+
+
+    /* ALLGEMEINE BUTTONS */
+
+    .startseite .button,
+    .seite-kontakt .kontaktformular .button {
+        font-size: var(--schrift-normal);
+        border-radius: var(--radius-button);
+        padding: 9px var(--abstand-mobile);
+    }
+
+
+    /* 18.3 – FOOTER ALLER SEITEN */
+
+    footer {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--abstand-mini);
+        margin-top: 40px;
+        margin-bottom: 0;
+        padding: 0;
+    }
+
+    footer small {
+        font-size: var(--schrift-copyright);
+        white-space: nowrap;
+    }
+
+    footer nav {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 7px;
+    }
+
+    footer a {
+        font-size: var(--schrift-footer);
+        color: var(--dunkelpink);
+        white-space: nowrap;
+    }
+
+    footer a:hover {
+        color: var(--pink);
+    }
+
+
+    /* AKTIVE UNTERSEITE IM FOOTER */
+
+    footer .aktiv,
+    .seite-uebermich footer .aktiv,
+    .seite-impressum footer .aktiv,
+    .seite-kontakt footer .aktiv {
+        border: var(--rahmen);
+        border-radius: var(--radius-button);
+        padding: 3px var(--abstand-mini);
+    }
+
+
+    /* FOOTER BEI KURZEN SEITEN */
+
+    .seite-steckbrief footer,
+    .seite-impressum footer,
+    .seite-kontakt footer {
+        margin-top: auto;
+        padding-top: 40px;
+    }
+
+    .seite-uebermich footer {
+        margin-top: var(--abstand-gross);
+    }
+
+    .seite-impressum footer {
+        padding-top: var(--abstand-gross);
+    }
+
+    .seite-uebermich footer nav,
+    .seite-impressum footer nav,
+    .seite-kontakt footer nav {
+        gap: var(--abstand-mini);
+    }
+
+
+    /* 18.4 – STARTSEITE */
+
+    body.startseite {
+        padding-bottom: var(--abstand-mittel);
+    }
+
+
+    /* HEADER */
+
+    .startseite header {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: var(--abstand-klein);
+    }
+
+
+    /* SAMSUNG LOGO */
+
+    .startseite .logo {
+        grid-column: 1;
+        grid-row: 1;
+        font-size: 18px;
+    }
+
+
+    /* DARKMODE BUTTON */
+
+    .startseite #darkmode {
+        grid-column: 2;
+        grid-row: 1;
+        font-size: var(--schrift-klein);
+        justify-self: end;
+    }
+
+    .startseite #darkmode img {
+        width: 40px;
+    }
+
+
+    /* FINO140S TITEL */
+
+    .startseite h1 {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        font-size: var(--schrift-haupttitel);
+        text-align: center;
+        margin: var(--abstand-mini) 0;
+    }
+
+
+    /* BLAUE NAVIGATIONSLEISTE */
+
+    .startseite header nav {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: space-evenly;
+        gap: var(--abstand-mini);
+        padding: var(--abstand-klein) 6px;
+        border-radius: var(--radius-button);
+    }
+
+    .startseite header nav a {
+        font-size: clamp(10px, 3.3vw, var(--schrift-normal));
+        white-space: nowrap;
+    }
+
+    .startseite nav .stern {
+        font-size: 1em;
+        margin-left: 0;
+    }
+
+
+    /* ÜBERSCHRIFTEN DER STARTSEITE */
+
+    .startseite h2 {
+        font-size: var(--schrift-gross);
+        text-align: center;
+        margin: 22px 0 var(--abstand-mobile);
+    }
+
+
+    /* ERSTER ABSCHNITT – KAMERA */
+
+    .startseite .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--abstand-mobile);
+        padding-top: var(--abstand-mittel);
+    }
+
+    .startseite .hero img {
+        width: 62%;
+        height: auto;
+        filter: none;
+        order: -1;
+    }
+
+    .startseite .hero h2 {
+        font-family: var(--schrift-titel);
+        font-size: clamp(16px, 5.9vw, var(--schrift-gross));
+        font-weight: var(--schrift-extrafett);
+        color: var(--pink);
+        text-align: center;
+        white-space: nowrap;
+        margin: 0 0 var(--abstand-klein);
+    }
+
+    .startseite .hero p {
+        text-align: center;
+        max-width: 38ch;
+        margin: 0 auto var(--abstand-mobile);
+    }
+
+    .startseite .hero div {
+        width: 100%;
+        text-align: center;
+    }
+
+    .startseite .hero .button {
+        padding: var(--abstand-klein) var(--abstand-mittel);
+    }
+
+
+    /* JAHRESRÜCKBLICK */
+
+    .startseite .jahresrueckblick p {
+        text-align: center;
+        margin: var(--abstand-klein) 0 var(--abstand-mobile);
+    }
+
+
+    /* SECHS RUNDE FOTOS NEBENEINANDER */
+
+    .startseite .galerie {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: var(--abstand-klein);
+        margin-top: var(--abstand-mobile);
+    }
+
+    .startseite .galerie img {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-radius: var(--radius-kreis);
+    }
+
+
+    /* BLAUE TRENNLINIEN */
+
+    .startseite .jahresrueckblick,
+    .startseite .filmwelt {
+        border-bottom: var(--trennlinie);
+        padding-bottom: var(--seitenabstand);
+    }
+
+
+    /* ZWEITER ABSCHNITT – FILMWELT */
+
+    .startseite .filmwelt {
+        text-align: center;
+    }
+
+    .startseite .filmkamera {
+        width: 85%;
+        margin: 0 auto;
+        position: relative;
+    }
+
+    .startseite .filmkamera img {
+        width: 100%;
+        height: auto;
+    }
+
+    .startseite .filmkamera .button {
+        position: absolute;
+        top: 60%;
+        left: 42%;
+        transform: translate(-50%, -50%);
+        white-space: nowrap;
+    }
+
+    .startseite .filmwelt p {
+        margin: var(--abstand-mittel) auto 0;
+        max-width: 32ch;
+        text-align: center;
+    }
+
+
+    /* DRITTER ABSCHNITT – STECKBRIEF */
+
+    .startseite .steckbrief-inhalt {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        min-height: 240px;
+        padding-bottom: 0;
+    }
+
+    .startseite .steckbrief-inhalt div {
+        flex: 1;
+        width: auto;
+        min-width: 0;
+    }
+
+    .startseite .steckbrief-inhalt p {
+        text-align: left;
+        margin: 0 0 var(--abstand-klein);
+        max-width: 100%;
+    }
+
+
+    /* GEDREHTE KAMERA RECHTS */
+
+    .startseite .steckbrief-inhalt img {
+        display: block;
+        width: 40%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        object-fit: contain;
+        transform: translateY(-15px) rotate(90deg) scale(2);
+        flex-shrink: 0;
+        pointer-events: none;
+        margin: 0;
+    }
+
+
+    /* 18.5 – JAHRESRÜCKBLICK */
+
+    /* BLAUE JAHRESBOXEN */
+
+    .jahresbox {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--abstand-klein);
+        border: var(--rahmen);
+        border-radius: 35px;
+        padding: var(--abstand-klein) 16px var(--seitenabstand);
+        margin-bottom: var(--abstand-klein);
+    }
+
+
+    /* JAHRESZAHLEN */
+
+    .jahreszahl {
+        writing-mode: horizontal-tb;
+        text-orientation: mixed;
+        font-size: 38px;
+        letter-spacing: 0;
+        text-align: left;
+        color: var(--pink);
+        text-shadow: var(--schatten-titel);
+        margin: 0;
+    }
+
+
+    /* FOTOS IN DREI SPALTEN */
+
+    .fotogrid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--abstand-mobile) 12px;
+        width: 100%;
+    }
+
+    .fotogrid img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 5 / 4;
+        object-fit: cover;
+        border-radius: var(--radius-gross);
+    }
+
+
+    /* 18.6 – FILMWELT */
+
+    /* FILMTITEL */
+
+    .seite-film .filmabschnitt h2 {
+        margin: var(--abstand-mittel) 0 var(--abstand-mobile);
+    }
+
+
+    /* FILMROLLE UND FOTOS UNTEREINANDER */
+
+    .seite-film .film-inhalt {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--abstand-mobile);
+    }
+
+
+    /* FILMROLLE MITTIG */
+
+    .seite-film .filmrolle {
+        display: block;
+        width: 65%;
+        max-width: 240px;
+        height: auto;
+        object-fit: contain;
+        margin: 0 auto;
+    }
+
+
+    /* FOTOGALERIE */
+
+    .seite-film .filmgalerie {
+        display: grid;
+        grid-template-columns: 1fr 1.8fr;
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        gap: var(--abstand-klein);
+        width: 100%;
+        aspect-ratio: 2.3 / 1;
+    }
+
+    .seite-film .filmgalerie img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        object-fit: cover;
+        border-radius: var(--radius-mittel);
+    }
+
+
+    /* ANORDNUNG DER DREI FOTOS */
+
+    .seite-film .filmgalerie img:nth-child(1) {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .seite-film .filmgalerie img:nth-child(2) {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .seite-film .filmgalerie .hochformat {
+        grid-column: 2;
+        grid-row: 1 / 3;
+    }
+
+
+    /* BESCHREIBUNGSTEXT */
+
+    .seite-film .filmabschnitt p {
+        text-align: left;
+        margin: var(--abstand-mobile) 0 0;
+    }
+
+
+    /* BLAUE TRENNLINIEN */
+
+    .seite-film hr {
+        border: none;
+        border-top: var(--trennlinie);
+        margin: var(--abstand-mobile) 0;
+    }
+
+
+    /* 18.7 – STECKBRIEF */
+
+    /* ANORDNUNG TEXT UND KAMERA */
+
+    .kamera-steckbrief {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--abstand-mittel);
+        padding-bottom: 0;
+    }
+
+
+    /* KAMERADATEN */
+
+    .kamera-daten {
+        display: contents;
+    }
+
+    .kamera-daten section {
+        order: 3;
+        margin: 0;
+    }
+
+
+    /* BASICS OBERHALB DER KAMERA */
+
+    .kamera-daten section:first-child {
+        order: 1;
+    }
+
+
+    /* KAMERABILD WAAGRECHT */
+
+    .seite-steckbrief .kamera-oben {
+        order: 2;
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: none;
+        aspect-ratio: auto;
+        object-fit: contain;
+        transform: none;
+        scale: 1;
+        margin: 0 auto;
+    }
+
+
+    /* BESCHREIBUNGSTEXTE */
+
+    .kamera-daten p {
+        max-width: 25ch;
+        margin: 0;
+    }
+
+
+    /* 18.8 – ÜBER MICH */
+
+    /* ANORDNUNG DER BILDER UND TEXTE */
+
+    .seite-uebermich .uebermich-inhalt {
+        display: flex;
+        flex-direction: column;
+        gap: var(--abstand-mittel);
+    }
+
+
+    /* BILD UND TEXT UNTEREINANDER */
+
+    .seite-uebermich .spalte-links,
+    .seite-uebermich .spalte-rechts {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: var(--abstand-mobile);
+    }
+
+
+    /* BILDER */
+
+    .seite-uebermich .uebermich-inhalt img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 45px;
+        order: -1;
+    }
+
+
+    /* TEXTE */
+
+    .seite-uebermich .uebermich-inhalt p {
+        text-align: left;
+        margin: 0;
+    }
+
+
+    /* 18.9 – IMPRESSUM */
+
+    /* TEXTABSCHNITTE */
+
+    .seite-impressum .impressum-inhalt section {
+        margin-bottom: var(--abstand-mittel);
+    }
+
+
+    /* ZWISCHENÜBERSCHRIFTEN */
+
+    .seite-impressum .impressum-inhalt h3 {
+        font-size: 19px;
+        line-height: 1.4;
+    }
+
+
+    /* FLIESSTEXTE */
+
+    .seite-impressum .impressum-inhalt p {
+        text-align: left;
+        margin: 0;
+    }
+
+
+    /* E-MAIL */
+
+    .seite-impressum .impressum-inhalt a {
+        color: var(--schwarz);
+        overflow-wrap: anywhere;
+    }
+
+    .seite-impressum .impressum-inhalt a:hover {
+        color: var(--pink);
+    }
+
+
+    /* 18.10 – KONTAKT */
+
+    /* HELLBLAUE KONTAKTBOX */
+
+    .seite-kontakt .kontaktbox {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 28px 23px var(--abstand-mittel);
+        border: var(--rahmen);
+        border-radius: 40px;
+    }
+
+
+    /* KONTAKTTEXT */
+
+    .seite-kontakt .kontakttext p {
+        margin: 0 0 var(--abstand-mittel);
+    }
+
+    /* KONTAKTFORMULAR */
+
+    .seite-kontakt .kontaktformular {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        pointer-events: none;
+    }
+
+    /* BESCHRIFTUNGEN */
+
+    .seite-kontakt .kontaktformular label {
+        font-size: var(--schrift-normal);
+        margin: var(--abstand-mobile) 0 8px;
+    }
+
+
+    /* EINGABEFELDER */
+
+    .seite-kontakt .kontaktformular input,
+    .seite-kontakt .kontaktformular textarea {
+        width: 100%;
+        background-color: transparent;
+        border: var(--rahmen);
+        border-radius: var(--radius-gross);
+        padding: var(--abstand-klein) var(--abstand-mobile);
+        font-family: var(--schrift-text);
+        font-size: var(--schrift-mittel);
+        color: var(--schwarz);
+        resize: none;
+    }
+
+
+    /* NAME UND E-MAIL */
+
+    .seite-kontakt .kontaktformular input {
+        height: 38px;
+    }
+
+
+    /* NACHRICHTENFELD */
+
+    .seite-kontakt .kontaktformular textarea {
+        height: 200px;
+        border-radius: 28px;
+    }
+
+
+    /* ABSCHICKEN-BUTTON */
+
+    .seite-kontakt .kontaktformular .button {
+        align-self: flex-end;
+        padding: var(--abstand-klein) var(--abstand-mobile);
+        margin-top: var(--abstand-mittel);
+        pointer-events: none;
+        cursor: default;
+    }
 }
