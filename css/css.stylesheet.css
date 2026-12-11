@@ -28,7 +28,7 @@
     /* Abstände */
     --abstand-klein: 10px;
     --abstand-mittel: 20px;
-    --abstand-gross: 30px;
+    --abstand-gross: 70px;
     --abstand-untertitel: 25px;
 
     /* Abrundungen */
@@ -737,13 +737,13 @@ footer .aktiv {
         --abstand-mobile: 15px;
     }
 
-
     /* 18.2 – ALLGEMEINE GRUNDEINSTELLUNGEN */
-
+    html,
     body {
-        padding: 55px var(--seitenabstand) 25px;
         overflow-x: hidden;
+        max-width: 100%;
     }
+
 
     img {
         max-width: 100%;
@@ -1008,6 +1008,7 @@ footer .aktiv {
         gap: 12px;
         min-height: 240px;
         padding-bottom: 0;
+        overflow-x: clip;
     }
 
     .startseite .steckbrief-inhalt div {
