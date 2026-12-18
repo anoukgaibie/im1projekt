@@ -30,3 +30,18 @@ if (button) {
     });
 }
 
+
+
+
+<!-- KONTAKTFORMULAR -->
+const formular = document.querySelector(".kontaktformular");
+
+if (formular) {
+    formular.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        alert("Merci für dini Nochricht! ★");
+
+        formular.reset();
+    });
+}

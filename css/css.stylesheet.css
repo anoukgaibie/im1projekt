@@ -28,7 +28,7 @@
     /* Abstände */
     --abstand-klein: 10px;
     --abstand-mittel: 20px;
-    --abstand-gross: 70px;
+    --abstand-gross: 50px;
     --abstand-untertitel: 25px;
 
     /* Abrundungen */
@@ -81,7 +81,6 @@ body.darkmode {
 
 #darkmode img {
     width: 45px;
-    transition: transform 0.3s ease, filter 0.3s ease;
     filter: brightness(0) saturate(100%) invert(19%)
     sepia(100%) saturate(7000%) hue-rotate(235deg);
 }
@@ -286,6 +285,8 @@ footer small {
 footer nav {
     display: flex;
     gap: var(--abstand-gross);
+    display: flex;
+    align-items: center;
 }
 
 footer a {
@@ -660,6 +661,7 @@ footer .aktiv {
     margin-bottom: var(--abstand-gross);
 }
 
+
 /* E-Mail */
 
 .impressum-inhalt a {
@@ -676,6 +678,13 @@ footer .aktiv {
 
 /* Hellblaue Kontaktbox */
 
+
+.kontakttext .stern {
+    font-size: 1.5em;
+    vertical-align: baseline;
+    line-height: 1;
+}
+
 .kontaktbox {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -691,7 +700,7 @@ footer .aktiv {
 .kontaktformular {
     display: flex;
     flex-direction: column;
-    pointer-events: none;
+    pointer-events: auto;
 }
 
 /* Beschriftungen */
@@ -728,8 +737,8 @@ footer .aktiv {
         --schrift-mittel: 16px;
         --schrift-gross: 27px;
         --schrift-haupttitel: 40px;
-        --schrift-zwischentitel: 20px;
-        --schrift-footer: 12px;
+        --schrift-zwischentitel: 18px;
+        --schrift-footer: 14px;
         --schrift-copyright: 11px;
 
         --seitenabstand: 18px;
@@ -740,6 +749,7 @@ footer .aktiv {
     /* 18.2 – ALLGEMEINE GRUNDEINSTELLUNGEN */
     html,
     body {
+        padding-top: 0px;
         overflow-x: hidden;
         max-width: 100%;
     }
@@ -817,7 +827,9 @@ footer .aktiv {
 
     footer nav {
         flex-wrap: nowrap;
-        gap: 7px;
+        gap: 20px;
+        display: flex;
+        align-items: center;
     }
 
     footer a {
@@ -937,11 +949,16 @@ footer .aktiv {
         order: -1;
     }
 
+
+    .startseite .hero h2 br {
+        display: none;
+    }
+
     .startseite .hero h2 {
-        font-size: clamp(16px, 5.9vw, var(--schrift-gross));
+        font-size: clamp(12px, 5.9vw, 27px);
         text-align: center;
         white-space: nowrap;
-        margin: 0 0 var(--abstand-klein);
+        margin-bottom: 5px;
     }
 
     .startseite .hero p {
@@ -957,7 +974,9 @@ footer .aktiv {
 
     .startseite .hero .button {
         padding: var(--abstand-klein) var(--abstand-mittel);
+        margin-top: 5px;
     }
+
 
     /* Jahresrückblick */
 
@@ -1236,65 +1255,48 @@ footer .aktiv {
 
     /* Hellblaue Kontaktbox */
 
-    .seite-kontakt .kontaktbox {
+
+    .kontakttext .stern {
+        font-size: 1.5em;
+        vertical-align: baseline;
+        line-height: 1;
+    }
+
+    .kontaktbox {
         grid-template-columns: 1fr;
-        gap: 35px;
-        padding: 28px 23px var(--abstand-mittel);
-        border-radius: 40px;
+        width: 100%;
+        gap: 50px;
+        padding: 15px;
+        border-radius: var(--radius-gross);
     }
 
-    /* Kontakttext */
+    /* Formular rechts */
 
-    .seite-kontakt .kontakttext p {
-        margin: 0 0 var(--abstand-mittel);
-    }
-
-    /* Kontaktformular */
-
-    .seite-kontakt .kontaktformular {
-        min-width: 0;
+    .kontaktformular {
+        display: flex;
+        flex-direction: column;
+        pointer-events: auto;
     }
 
     /* Beschriftungen */
 
-    .seite-kontakt .kontaktformular label {
-        margin: var(--abstand-mobile) 0 8px;
+    .kontaktformular label {
+        font-size: var(--schrift-normal);
+        margin: 10px 15px 5px;
     }
 
     /* Eingabefelder */
 
-    .seite-kontakt .kontaktformular input,
-    .seite-kontakt .kontaktformular textarea {
+    .kontaktformular input.kontaktformular textarea {
         width: 100%;
         background-color: transparent;
         border: var(--rahmen);
-        border-radius: var(--radius-gross);
-        padding: var(--abstand-klein) var(--abstand-mobile);
+        border-radius: var(--radius-mittel);
+        padding: 10px 15px;
         font-family: var(--schrift-text);
-        font-size: var(--schrift-mittel);
+        font-size: var(--schrift-normal);
         color: var(--schwarz);
         resize: none;
     }
 
-    /* Name und E-Mail */
-
-    .seite-kontakt .kontaktformular input {
-        height: 38px;
-    }
-
-    /* Nachrichtenfeld */
-
-    .seite-kontakt .kontaktformular textarea {
-        height: 200px;
-        border-radius: 28px;
-    }
-
-    /* Abschicken-Button */
-
-    .seite-kontakt .kontaktformular .button {
-        padding: var(--abstand-klein) var(--abstand-mobile);
-        margin-top: var(--abstand-mittel);
-        pointer-events: none;
-        cursor: default;
-    }
 }
