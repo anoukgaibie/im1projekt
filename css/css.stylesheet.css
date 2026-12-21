@@ -80,9 +80,8 @@ body.darkmode {
 }
 
 #darkmode img {
+    display: block;
     width: 45px;
-    filter: brightness(0) saturate(100%) invert(19%)
-    sepia(100%) saturate(7000%) hue-rotate(235deg);
 }
 
 body.darkmode #darkmode img {
@@ -90,6 +89,7 @@ body.darkmode #darkmode img {
     filter: brightness(0) saturate(100%) invert(61%)
     sepia(48%) saturate(1260%) hue-rotate(197deg);
 }
+
 
 /* Kontaktbox im Darkmode */
 
@@ -749,7 +749,7 @@ footer .aktiv {
     /* 18.2 – ALLGEMEINE GRUNDEINSTELLUNGEN */
     html,
     body {
-        padding-top: 0px;
+        padding-top: 0;
         overflow-x: hidden;
         max-width: 100%;
     }
@@ -766,6 +766,10 @@ footer .aktiv {
     }
 
     /* Startseiten-Link */
+
+    .seitenheader{
+        padding-top: 15px;
+    }
 
     .seitenheader .startseite {
         margin-left: 0;
@@ -809,6 +813,7 @@ footer .aktiv {
     .seite-kontakt .kontaktformular .button {
         padding: 9px var(--abstand-mobile);
     }
+
 
 
     /* 18.3 – FOOTER ALLER SEITEN */
