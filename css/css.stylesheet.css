@@ -58,11 +58,15 @@
 /* Darkmode-Farben */
 
 body.darkmode {
-    --beige: #181818;
+    --beige: #1E1E1E;
     --schwarz: #FAF4E9;
-    --blau: #8094FF;
-    --pink: #FF66B1;
-    --dunkelpink: #FF66B1;
+    --blau: #FFBFDF;
+    --pink: #FAF4E9;
+    --dunkelpink: #C5D5F8;
+
+    --rahmen: 2px solid var(--blau);
+    --trennlinie: 1px solid var(--blau);
+    --schatten-titel: 4px 4px 8px #FFBFDF50;
 }
 
 /* Darkmode-Button */
@@ -85,16 +89,16 @@ body.darkmode {
 }
 
 body.darkmode #darkmode img {
+    content: url("../image/startseite/toggle_pink.svg");
     transform: rotate(180deg);
-    filter: brightness(0) saturate(100%) invert(61%)
-    sepia(48%) saturate(1260%) hue-rotate(197deg);
 }
 
 
 /* Kontaktbox im Darkmode */
 
 body.darkmode .kontaktbox {
-    background-color: #28334D;
+    background-color: #1A3DFE;
+    color: #FAF4E9;
 }
 
 
@@ -712,7 +716,8 @@ footer .aktiv {
 
 /* Eingabefelder */
 
-.kontaktformular input.kontaktformular textarea {
+.kontaktformular input,
+.kontaktformular textarea {
     width: 100%;
     background-color: transparent;
     border: var(--rahmen);
@@ -1292,7 +1297,8 @@ footer .aktiv {
 
     /* Eingabefelder */
 
-    .kontaktformular input.kontaktformular textarea {
+    .kontaktformular input,
+    .kontaktformular textarea {
         width: 100%;
         background-color: transparent;
         border: var(--rahmen);
