@@ -1,23 +1,14 @@
 const button = document.getElementById("darkmode");
 
-if (localStorage.getItem("darkmode") === "aktiv") {
-    document.body.classList.add("darkmode");
-}
+button.addEventListener("click", function () {
+    document.body.classList.toggle("darkmode");
 
-if (button) {
-    button.addEventListener("click", function () {
-        document.body.classList.toggle("darkmode");
-
-        if (document.body.classList.contains("darkmode")) {
-            localStorage.setItem("darkmode", "aktiv");
-        } else {
-            localStorage.setItem("darkmode", "inaktiv");
-        }
-    });
-}
-
-
-
+    if (document.body.classList.contains("darkmode")) {
+        button.querySelector("img").src = "image/startseite/toggle_pink.svg";
+    } else {
+        button.querySelector("img").src = "image/startseite/toggle_blau.svg";
+    }
+});
 
 <!-- KONTAKTFORMULAR -->
 const formular = document.querySelector(".kontaktformular");

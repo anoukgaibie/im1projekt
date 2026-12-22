@@ -1,7 +1,3 @@
 .idea/
 # Alle Bilderordner ignorieren
-/image/*
-
-# Über-mich-Ordner nicht ignorieren
-!/image/uebermich/
-!/image/uebermich/**
+/image/
