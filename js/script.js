@@ -1,15 +1,22 @@
 const button = document.getElementById("darkmode");
 
-button.addEventListener("click", function () {
-    document.body.classList.toggle("darkmode");
+// Gespeicherten Darkmode wiederherstellen
+if (localStorage.getItem("darkmode") === "aktiv") {
+    document.body.classList.add("darkmode");
+}
 
-    if (document.body.classList.contains("darkmode")) {
-        button.querySelector("img").src = "image/startseite/toggle_pink.svg";
-    } else {
-        button.querySelector("img").src = "image/startseite/toggle_blau.svg";
-    }
-});
+// Farbmodus wechseln und speichern
+if (button) {
+    button.addEventListener("click", function () {
+        document.body.classList.toggle("darkmode");
 
+        if (document.body.classList.contains("darkmode")) {
+            localStorage.setItem("darkmode", "aktiv");
+        } else {
+            localStorage.setItem("darkmode", "inaktiv");
+        }
+    });
+}
 <!-- KONTAKTFORMULAR -->
 const formular = document.querySelector(".kontaktformular");
 

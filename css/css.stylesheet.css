@@ -5,8 +5,8 @@
     /* Farben */
     --beige: #FAF4E9;
     --blau: #1A3DFE;
-    --pink: #FF0080;
-    --dunkelpink: #A5316E;
+    --pink: #FF0099;
+    --dunkelpink: #D6006B;
     --schwarz: #111111;
 
     /* Schriftarten */
@@ -52,7 +52,6 @@
     --schatten-bild: 5px 8px 8px #00000050;
 }
 
-
 /* 02 – DARKMODE */
 
 /* Darkmode-Farben */
@@ -93,10 +92,11 @@ body.darkmode #darkmode img {
     transform: rotate(180deg);
 }
 
+
 /* Kontaktbox im Darkmode */
 
 body.darkmode .kontaktbox {
-    background-color: #657FCB;
+    background-color:  #657FCB;
     color: #FAF4E9;
 }
 
@@ -145,7 +145,7 @@ img {
 /* 05 – ZWISCHENÜBERSCHRIFTEN */
 
 .filmabschnitt h2,
-.kamera-daten h3,
+.kamera-daten h2,
 .impressum-inhalt h2,
 .impressum-inhalt h3 {
     color: var(--dunkelpink);
@@ -163,14 +163,14 @@ img {
     --untertitel-unten: 20px;
 }
 
-.kamera-daten h3 {
+.kamera-daten h2 {
     --untertitel-oben: 20px;
 }
 
 /* Einheitlicher Abstand beim ersten Untertitel */
 
 .filmabschnitt:first-child h2,
-.kamera-daten section:first-child h3,
+.kamera-daten section:first-child h2,
 .impressum-inhalt section:first-child h2,
 .impressum-inhalt section:first-child h3 {
     --untertitel-oben: 0px;
@@ -218,24 +218,15 @@ p {
     cursor: pointer;
 }
 
-/* Hover – Hintergrundfarbe */
+/* Hover */
 
 .startseite .button:hover,
 .kontaktformular .button:hover {
     background-color: var(--pink);
 }
 
-/* Hover – Textfarbe */
 
-.seitenheader .startseite:hover,
-footer a:hover,
-.startseite header nav a:hover,
-.impressum-inhalt a:hover {
-    color: var(--pink);
-}
-
-
-/* 08 – HEADER UND STARTSEITEN-LINK */
+/* 08 – STARTSEITEN-LINK */
 
 .seitenheader .startseite {
     display: inline-block;
@@ -245,18 +236,17 @@ footer a:hover,
     font-weight: var(--schrift-fett);
 }
 
-/* Gemeinsame Header-Gestaltung */
-
-.seitenheader,
-.startseite header {
-    display: grid;
-    align-items: center;
+.seitenheader .startseite:hover {
+    color: var(--pink);
 }
 
-/* Header der Unterseiten */
+
+/* Toggle auf allen Unterseiten */
 
 .seitenheader {
+    display: grid;
     grid-template-columns: 1fr auto;
+    align-items: center;
 }
 
 .seitenheader #darkmode {
@@ -289,7 +279,6 @@ footer a:hover,
     padding-bottom: 0;
 }
 
-
 /* 10 – FOOTER */
 
 footer {
@@ -318,6 +307,10 @@ footer a {
     font-size: var(--schrift-mittel);
 }
 
+footer a:hover {
+    color: var(--pink);
+}
+
 /* Aktive Unterseite im Footer */
 
 footer .aktiv {
@@ -335,10 +328,12 @@ footer .aktiv {
 
 /* 11 – STARTSEITE */
 
-/* Header der Startseite */
+/* Header */
 
 .startseite header {
+    display: grid;
     grid-template-columns: 1fr 2fr 1fr;
+    align-items: center;
 }
 
 .startseite .logo {
@@ -381,6 +376,10 @@ footer .aktiv {
     color: var(--beige);
     font-size: var(--schrift-normal);
     font-weight: var(--schrift-fett);
+}
+
+.startseite header nav a:hover {
+    color: var(--pink);
 }
 
 .startseite nav .stern {
@@ -483,20 +482,14 @@ footer .aktiv {
     margin: 30px 0 0;
 }
 
-/* Kamerabilder von oben – gemeinsame Gestaltung */
-
-.startseite .steckbrief-inhalt img,
-.seite-steckbrief .kamera-oben {
-    width: 35%;
-    height: auto;
-    object-fit: contain;
-    flex-shrink: 0;
-}
-
 /* Dritter Abschnitt – Steckbrief: Kamerabild rechts */
 
 .startseite .steckbrief-inhalt img {
+    width: 35%;
+    height: auto;
+    object-fit: contain;
     transform: rotate(90deg) scale(1.6);
+    flex-shrink: 0;
     pointer-events: none;
 }
 
@@ -630,7 +623,11 @@ footer .aktiv {
 /* Kamerabild rechts */
 
 .seite-steckbrief .kamera-oben {
+    width: 35%;
+    height: auto;
     max-height: 550px;
+    object-fit: contain;
+    flex-shrink: 0;
     display: block;
     transform: translateY(-30px) rotate(90deg) scale(1.8);
 }
@@ -638,10 +635,9 @@ footer .aktiv {
 
 /* 15 – ÜBER MICH */
 
-/* Gemeinsame zweispaltige Layouts – Über mich und Kontakt */
+/* Zwei Spalten */
 
-.uebermich-inhalt,
-.kontaktbox {
+.uebermich-inhalt {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 40px;
@@ -675,14 +671,22 @@ footer .aktiv {
     margin-bottom: var(--abstand-gross);
 }
 
+
 /* E-Mail */
 
 .impressum-inhalt a {
     color: var(--schwarz);
 }
 
+.impressum-inhalt a:hover {
+    color: var(--pink);
+}
+
 
 /* 17 – KONTAKT */
+
+/* Hellblaue Kontaktbox */
+
 
 .kontakttext .stern {
     font-size: 1.5em;
@@ -690,9 +694,10 @@ footer .aktiv {
     line-height: 1;
 }
 
-/* Hellblaue Kontaktbox */
-
 .kontaktbox {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
     background-color: #C5D5F8;
     border: var(--rahmen);
     border-radius: var(--radius-gross);
@@ -751,15 +756,14 @@ footer .aktiv {
         --abstand-mobile: 15px;
     }
 
-
     /* 18.2 – ALLGEMEINE GRUNDEINSTELLUNGEN */
-
     html,
     body {
         padding-top: 0;
         overflow-x: hidden;
         max-width: 100%;
     }
+
 
     img {
         max-width: 100%;
@@ -773,7 +777,7 @@ footer .aktiv {
 
     /* Startseiten-Link */
 
-    .seitenheader {
+    .seitenheader{
         padding-top: 5px;
     }
 
@@ -800,7 +804,7 @@ footer .aktiv {
 
     /* Allgemeine Zwischenüberschriften */
 
-    .kamera-daten h3 {
+    .kamera-daten h2 {
         --untertitel-oben: 0px;
     }
 
@@ -869,8 +873,6 @@ footer .aktiv {
         gap: var(--abstand-mini);
     }
 
-    /* Darkmode-Button auf allen Seiten */
-
     #darkmode {
         grid-column: 2;
         grid-row: 1;
@@ -907,6 +909,7 @@ footer .aktiv {
         grid-row: 1;
         font-size: 18px;
     }
+
 
     /* FINO140S Titel */
 
@@ -957,6 +960,7 @@ footer .aktiv {
         order: -1;
     }
 
+
     .startseite .hero h2 br {
         display: none;
     }
@@ -983,6 +987,7 @@ footer .aktiv {
         padding: var(--abstand-klein) var(--abstand-mittel);
         margin-top: 5px;
     }
+
 
     /* Jahresrückblick */
 
@@ -1219,10 +1224,9 @@ footer .aktiv {
         order: -1;
     }
 
-    /* Gemeinsame Texte – Über mich und Impressum */
+    /* Texte */
 
-    .seite-uebermich .uebermich-inhalt p,
-    .seite-impressum .impressum-inhalt p {
+    .seite-uebermich .uebermich-inhalt p {
         text-align: left;
         margin: 0;
     }
@@ -1240,6 +1244,13 @@ footer .aktiv {
 
     .seite-impressum .impressum-inhalt h3 {
         line-height: 1.4;
+    }
+
+    /* Fliesstexte */
+
+    .seite-impressum .impressum-inhalt p {
+        text-align: left;
+        margin: 0;
     }
 
     /* E-Mail */
