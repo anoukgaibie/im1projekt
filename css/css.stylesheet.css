@@ -78,14 +78,14 @@ body.darkmode {
     background: transparent;
     border: none;
     color: var(--blau);
-    font-family: var(--schrift-text);
+    font-family: var(--schrift-text), monospace;
     font-size: var(--schrift-normal);
     cursor: pointer;
 }
 
 #darkmode img {
     display: block;
-    width: 45px;
+    width: 55px;
 }
 
 body.darkmode #darkmode img {
@@ -117,7 +117,7 @@ body {
     padding: 30px 3% 10px;
     background-color: var(--beige);
     color: var(--schwarz);
-    font-family: var(--schrift-text);
+    font-family: var(--schrift-text), monospace;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -140,7 +140,7 @@ img {
 .seite-impressum h1,
 .seite-kontakt h1 {
     color: var(--pink);
-    font-family: var(--schrift-titel);
+    font-family: var(--schrift-titel), sans-serif;
     font-size: var(--schrift-gross);
     font-weight: var(--schrift-extrafett);
     margin: 25px 0 var(--abstand-untertitel);
@@ -154,7 +154,7 @@ img {
 .impressum-inhalt h2,
 .impressum-inhalt h3 {
     color: var(--dunkelpink);
-    font-family: var(--schrift-text);
+    font-family: var(--schrift-text), monospace;
     font-size: var(--schrift-zwischentitel);
     font-weight: normal;
     margin: var(--untertitel-oben, 0px) 0
@@ -216,7 +216,7 @@ p {
 
 .kontaktformular .button {
     align-self: flex-end;
-    font-family: var(--schrift-text);
+    font-family: var(--schrift-text), monospace;
     border: none;
     padding: 8px 15px;
     margin-top: 10px;
@@ -245,6 +245,25 @@ p {
 
 .seitenheader .startseite:hover {
     color: var(--pink);
+}
+
+
+/* Toggle auf allen Unterseiten */
+
+.seitenheader {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+}
+
+.seitenheader #darkmode {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+}
+
+.seitenheader h1 {
+    grid-column: 1 / -1;
 }
 
 
@@ -289,7 +308,6 @@ footer small {
 footer nav {
     display: flex;
     gap: var(--abstand-gross);
-    display: flex;
     align-items: center;
 }
 
@@ -384,7 +402,7 @@ footer .aktiv {
 
 .startseite h2 {
     color: var(--pink);
-    font-family: var(--schrift-titel);
+    font-family: var(--schrift-titel), sans-serif;
     font-size: 60px;
     font-weight: var(--schrift-extrafett);
     text-align: center;
@@ -508,7 +526,7 @@ footer .aktiv {
     writing-mode: vertical-rl;
     text-orientation: upright;
     color: var(--pink);
-    font-family: var(--schrift-text);
+    font-family: var(--schrift-text), monospace;
     font-size: 65px;
     font-weight: var(--schrift-fett);
     letter-spacing: 20px;
@@ -723,7 +741,7 @@ footer .aktiv {
     border: var(--rahmen);
     border-radius: var(--radius-mittel);
     padding: 10px 15px;
-    font-family: var(--schrift-text);
+    font-family: var(--schrift-text), monospace;
     font-size: var(--schrift-normal);
     color: var(--schwarz);
     resize: none;
@@ -742,7 +760,7 @@ footer .aktiv {
         --schrift-mittel: 16px;
         --schrift-gross: 27px;
         --schrift-haupttitel: 40px;
-        --schrift-zwischentitel: 18px;
+        --schrift-zwischentitel: 17px;
         --schrift-footer: 14px;
         --schrift-copyright: 11px;
 
@@ -820,7 +838,6 @@ footer .aktiv {
     }
 
 
-
     /* 18.3 – FOOTER ALLER SEITEN */
 
     footer {
@@ -876,6 +893,23 @@ footer .aktiv {
         gap: var(--abstand-mini);
     }
 
+    #darkmode {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+        min-width: 44px;
+        min-height: 44px;
+        position: relative;
+        z-index: 10;
+        pointer-events: auto;
+        cursor: pointer;
+    }
+
+    #darkmode img {
+        width: 40px;
+        pointer-events: none;
+    }
+
 
     /* 18.4 – STARTSEITE */
 
@@ -898,17 +932,6 @@ footer .aktiv {
         font-size: 18px;
     }
 
-    /* Darkmode-Button */
-
-    .startseite #darkmode {
-        grid-column: 2;
-        grid-row: 1;
-        font-size: var(--schrift-klein);
-    }
-
-    .startseite #darkmode img {
-        width: 40px;
-    }
 
     /* FINO140S Titel */
 
@@ -1243,7 +1266,6 @@ footer .aktiv {
     /* Zwischenüberschriften */
 
     .seite-impressum .impressum-inhalt h3 {
-        font-size: 19px;
         line-height: 1.4;
     }
 
@@ -1304,7 +1326,7 @@ footer .aktiv {
         border: var(--rahmen);
         border-radius: var(--radius-mittel);
         padding: 10px 15px;
-        font-family: var(--schrift-text);
+        font-family: var(--schrift-text), monospace;
         font-size: var(--schrift-normal);
         color: var(--schwarz);
         resize: none;

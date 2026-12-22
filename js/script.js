@@ -4,18 +4,6 @@ if (localStorage.getItem("darkmode") === "aktiv") {
     document.body.classList.add("darkmode");
 }
 
-function textAktualisieren() {
-    if (button) {
-        if (document.body.classList.contains("darkmode")) {
-            button.querySelector(".darkmode-text").textContent = "lightmode";
-        } else {
-            button.querySelector(".darkmode-text").textContent = "darkmode";
-        }
-    }
-}
-
-textAktualisieren();
-
 if (button) {
     button.addEventListener("click", function () {
         document.body.classList.toggle("darkmode");
@@ -25,8 +13,6 @@ if (button) {
         } else {
             localStorage.setItem("darkmode", "inaktiv");
         }
-
-        textAktualisieren();
     });
 }
 
