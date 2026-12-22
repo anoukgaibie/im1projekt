@@ -52,6 +52,7 @@
     --schatten-bild: 5px 8px 8px #00000050;
 }
 
+
 /* 02 – DARKMODE */
 
 /* Darkmode-Farben */
@@ -92,11 +93,10 @@ body.darkmode #darkmode img {
     transform: rotate(180deg);
 }
 
-
 /* Kontaktbox im Darkmode */
 
 body.darkmode .kontaktbox {
-    background-color:  #657FCB;
+    background-color: #657FCB;
     color: #FAF4E9;
 }
 
@@ -133,11 +133,7 @@ img {
 
 /* 04 – HAUPTÜBERSCHRIFTEN DER UNTERSEITEN */
 
-.seitenheader h1,
-.seite-steckbrief h1,
-.seite-uebermich h1,
-.seite-impressum h1,
-.seite-kontakt h1 {
+.seitenheader h1 {
     color: var(--pink);
     font-family: var(--schrift-titel), sans-serif;
     font-size: var(--schrift-gross);
@@ -207,7 +203,6 @@ p {
 
 .startseite .button {
     display: inline-block;
-    text-decoration: none;
     padding: 10px 20px;
 }
 
@@ -223,15 +218,24 @@ p {
     cursor: pointer;
 }
 
-/* Hover */
+/* Hover – Hintergrundfarbe */
 
 .startseite .button:hover,
 .kontaktformular .button:hover {
     background-color: var(--pink);
 }
 
+/* Hover – Textfarbe */
 
-/* 08 – STARTSEITEN-LINK */
+.seitenheader .startseite:hover,
+footer a:hover,
+.startseite header nav a:hover,
+.impressum-inhalt a:hover {
+    color: var(--pink);
+}
+
+
+/* 08 – HEADER UND STARTSEITEN-LINK */
 
 .seitenheader .startseite {
     display: inline-block;
@@ -239,26 +243,25 @@ p {
     color: var(--blau);
     font-size: var(--schrift-normal);
     font-weight: var(--schrift-fett);
-    text-decoration: none;
 }
 
-.seitenheader .startseite:hover {
-    color: var(--pink);
+/* Gemeinsame Header-Gestaltung */
+
+.seitenheader,
+.startseite header {
+    display: grid;
+    align-items: center;
 }
 
-
-/* Toggle auf allen Unterseiten */
+/* Header der Unterseiten */
 
 .seitenheader {
-    display: grid;
     grid-template-columns: 1fr auto;
-    align-items: center;
 }
 
 .seitenheader #darkmode {
     grid-column: 2;
     grid-row: 1;
-    justify-self: end;
 }
 
 .seitenheader h1 {
@@ -313,11 +316,6 @@ footer nav {
 footer a {
     color: var(--dunkelpink);
     font-size: var(--schrift-mittel);
-    text-decoration: none;
-}
-
-footer a:hover {
-    color: var(--pink);
 }
 
 /* Aktive Unterseite im Footer */
@@ -337,18 +335,15 @@ footer .aktiv {
 
 /* 11 – STARTSEITE */
 
-/* Header */
+/* Header der Startseite */
 
 .startseite header {
-    display: grid;
     grid-template-columns: 1fr 2fr 1fr;
-    align-items: center;
 }
 
 .startseite .logo {
     color: var(--pink);
     font-size: var(--schrift-mittel);
-    text-decoration: none;
 }
 
 /* Haupttitel */
@@ -384,13 +379,8 @@ footer .aktiv {
 
 .startseite header nav a {
     color: var(--beige);
-    text-decoration: none;
     font-size: var(--schrift-normal);
     font-weight: var(--schrift-fett);
-}
-
-.startseite header nav a:hover {
-    color: var(--pink);
 }
 
 .startseite nav .stern {
@@ -493,14 +483,20 @@ footer .aktiv {
     margin: 30px 0 0;
 }
 
-/* Dritter Abschnitt – Steckbrief: Kamerabild rechts */
+/* Kamerabilder von oben – gemeinsame Gestaltung */
 
-.startseite .steckbrief-inhalt img {
+.startseite .steckbrief-inhalt img,
+.seite-steckbrief .kamera-oben {
     width: 35%;
     height: auto;
     object-fit: contain;
-    transform: rotate(90deg) scale(1.6);
     flex-shrink: 0;
+}
+
+/* Dritter Abschnitt – Steckbrief: Kamerabild rechts */
+
+.startseite .steckbrief-inhalt img {
+    transform: rotate(90deg) scale(1.6);
     pointer-events: none;
 }
 
@@ -634,11 +630,7 @@ footer .aktiv {
 /* Kamerabild rechts */
 
 .seite-steckbrief .kamera-oben {
-    width: 35%;
-    height: auto;
     max-height: 550px;
-    object-fit: contain;
-    flex-shrink: 0;
     display: block;
     transform: translateY(-30px) rotate(90deg) scale(1.8);
 }
@@ -646,9 +638,10 @@ footer .aktiv {
 
 /* 15 – ÜBER MICH */
 
-/* Zwei Spalten */
+/* Gemeinsame zweispaltige Layouts – Über mich und Kontakt */
 
-.uebermich-inhalt {
+.uebermich-inhalt,
+.kontaktbox {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 40px;
@@ -682,23 +675,14 @@ footer .aktiv {
     margin-bottom: var(--abstand-gross);
 }
 
-
 /* E-Mail */
 
 .impressum-inhalt a {
     color: var(--schwarz);
-    text-decoration: none;
-}
-
-.impressum-inhalt a:hover {
-    color: var(--pink);
 }
 
 
 /* 17 – KONTAKT */
-
-/* Hellblaue Kontaktbox */
-
 
 .kontakttext .stern {
     font-size: 1.5em;
@@ -706,10 +690,9 @@ footer .aktiv {
     line-height: 1;
 }
 
+/* Hellblaue Kontaktbox */
+
 .kontaktbox {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
     background-color: #C5D5F8;
     border: var(--rahmen);
     border-radius: var(--radius-gross);
@@ -768,14 +751,15 @@ footer .aktiv {
         --abstand-mobile: 15px;
     }
 
+
     /* 18.2 – ALLGEMEINE GRUNDEINSTELLUNGEN */
+
     html,
     body {
         padding-top: 0;
         overflow-x: hidden;
         max-width: 100%;
     }
-
 
     img {
         max-width: 100%;
@@ -789,7 +773,7 @@ footer .aktiv {
 
     /* Startseiten-Link */
 
-    .seitenheader{
+    .seitenheader {
         padding-top: 5px;
     }
 
@@ -799,13 +783,8 @@ footer .aktiv {
 
     /* Allgemeine Hauptüberschriften */
 
-    .seitenheader h1,
-    .seite-steckbrief h1,
-    .seite-uebermich h1,
-    .seite-impressum h1,
-    .seite-kontakt h1 {
-        margin: var(--abstand-mobile) 0
-        var(--abstand-untertitel);
+    .seitenheader h1 {
+        margin: var(--abstand-mobile) 0 var(--abstand-untertitel);
     }
 
     .seite-uebermich h2 {
@@ -854,8 +833,6 @@ footer .aktiv {
     footer nav {
         flex-wrap: nowrap;
         gap: 20px;
-        display: flex;
-        align-items: center;
     }
 
     footer a {
@@ -892,16 +869,16 @@ footer .aktiv {
         gap: var(--abstand-mini);
     }
 
+    /* Darkmode-Button auf allen Seiten */
+
     #darkmode {
         grid-column: 2;
         grid-row: 1;
-        justify-self: end;
         min-width: 44px;
         min-height: 44px;
         position: relative;
         z-index: 10;
         pointer-events: auto;
-        cursor: pointer;
     }
 
     #darkmode img {
@@ -930,7 +907,6 @@ footer .aktiv {
         grid-row: 1;
         font-size: 18px;
     }
-
 
     /* FINO140S Titel */
 
@@ -981,7 +957,6 @@ footer .aktiv {
         order: -1;
     }
 
-
     .startseite .hero h2 br {
         display: none;
     }
@@ -1008,7 +983,6 @@ footer .aktiv {
         padding: var(--abstand-klein) var(--abstand-mittel);
         margin-top: 5px;
     }
-
 
     /* Jahresrückblick */
 
@@ -1049,7 +1023,6 @@ footer .aktiv {
     .startseite .filmwelt p {
         margin: var(--abstand-mittel) auto 0;
         max-width: 32ch;
-        text-align: center;
     }
 
     /* Dritter Abschnitt – Steckbrief */
@@ -1246,9 +1219,10 @@ footer .aktiv {
         order: -1;
     }
 
-    /* Texte */
+    /* Gemeinsame Texte – Über mich und Impressum */
 
-    .seite-uebermich .uebermich-inhalt p {
+    .seite-uebermich .uebermich-inhalt p,
+    .seite-impressum .impressum-inhalt p {
         text-align: left;
         margin: 0;
     }
@@ -1268,13 +1242,6 @@ footer .aktiv {
         line-height: 1.4;
     }
 
-    /* Fliesstexte */
-
-    .seite-impressum .impressum-inhalt p {
-        text-align: left;
-        margin: 0;
-    }
-
     /* E-Mail */
 
     .seite-impressum .impressum-inhalt a {
@@ -1286,49 +1253,11 @@ footer .aktiv {
 
     /* Hellblaue Kontaktbox */
 
-
-    .kontakttext .stern {
-        font-size: 1.5em;
-        vertical-align: baseline;
-        line-height: 1;
-    }
-
     .kontaktbox {
         grid-template-columns: 1fr;
         width: 100%;
         gap: 50px;
         padding: 15px;
-        border-radius: var(--radius-gross);
-    }
-
-    /* Formular rechts */
-
-    .kontaktformular {
-        display: flex;
-        flex-direction: column;
-        pointer-events: auto;
-    }
-
-    /* Beschriftungen */
-
-    .kontaktformular label {
-        font-size: var(--schrift-normal);
-        margin: 10px 15px 5px;
-    }
-
-    /* Eingabefelder */
-
-    .kontaktformular input,
-    .kontaktformular textarea {
-        width: 100%;
-        background-color: transparent;
-        border: var(--rahmen);
-        border-radius: var(--radius-mittel);
-        padding: 10px 15px;
-        font-family: var(--schrift-text), monospace;
-        font-size: var(--schrift-normal);
-        color: var(--schwarz);
-        resize: none;
     }
 
 }
