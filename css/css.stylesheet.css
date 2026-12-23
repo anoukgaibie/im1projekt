@@ -86,7 +86,6 @@ body.darkmode {
 }
 
 #darkmode img {
-    display: block;
     width: 55px;
 }
 
@@ -129,6 +128,7 @@ a {
 
 img {
     background-color: transparent;
+    display: block;
 }
 
 
@@ -153,17 +153,7 @@ img {
     font-size: var(--schrift-zwischentitel);
     font-weight: normal;
     margin: var(--untertitel-oben, 0px) 0
-    var(--untertitel-unten, var(--abstand-klein));
-}
-
-
-/* Einheitlicher Abstand beim ersten Untertitel */
-
-.filmabschnitt:first-child h2,
-.kamera-daten section:first-child h2,
-.impressum-inhalt section:first-child h2,
-.impressum-inhalt section:first-child h3 {
-    --untertitel-oben: 0px;
+    var(--abstand-klein);
 }
 
 
@@ -344,7 +334,7 @@ footer .aktiv {
     align-items: center;
     background-color: var(--blau);
     border-radius: var(--radius-button);
-    padding: 10px;
+    padding: 5px;
 }
 
 .startseite header nav a {
@@ -406,7 +396,6 @@ footer .aktiv {
 .startseite .galerie {
     display: flex;
     justify-content: space-between;
-    gap: var(--abstand-mittel);
 }
 
 .startseite .galerie img {
@@ -424,10 +413,6 @@ footer .aktiv {
     padding-bottom: var(--abstand-gross);
 }
 
-.startseite hr {
-    display: none;
-}
-
 /* Zweiter Abschnitt – Filmwelt */
 
 .startseite .filmwelt {
@@ -443,12 +428,11 @@ footer .aktiv {
 .startseite .filmkamera img {
     width: 100%;
     height: auto;
-    display: block;
 }
 
 .startseite .filmkamera .button {
     position: absolute;
-    top: 60%;
+    top: 54%;
     left: 42%;
     transform: translate(-50%, -50%);
 }
@@ -509,7 +493,6 @@ footer .aktiv {
 /* Gestaltung der einzelnen Bilder */
 
 .fotogrid img {
-    display: block;
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
@@ -570,12 +553,11 @@ footer .aktiv {
 
 /* Blaue Trennlinien */
 
-.seite-film hr {
-    border: none;
-    border-top: var(--trennlinie);
-    margin: 30px 0;
+.filmabschnitt:not(:last-child) {
+    border-bottom: var(--trennlinie);
+    padding-bottom: var(--abstand-mittel);
+    margin-bottom: 30px;
 }
-
 
 /* 14 – STECKBRIEF */
 
@@ -620,7 +602,6 @@ footer .aktiv {
 /* Bilder */
 
 .uebermich-inhalt img {
-    display: block;
     width: 100%;
     height: auto;
     border-radius: var(--radius-gross);
@@ -679,7 +660,6 @@ footer .aktiv {
 .kontaktformular {
     display: flex;
     flex-direction: column;
-    pointer-events: auto;
 }
 
 /* Beschriftungen */
@@ -1025,7 +1005,6 @@ footer .aktiv {
     /* Gedrehte Kamera rechts */
 
     .startseite .steckbrief-inhalt img {
-        display: block;
         width: 40%;
         aspect-ratio: 1 / 1;
         transform: translateY(-15px) rotate(90deg) scale(2);
@@ -1087,7 +1066,6 @@ footer .aktiv {
     /* Filmrolle mittig */
 
     .seite-film .filmrolle {
-        display: block;
         width: 65%;
         max-width: 240px;
         margin: 0 auto;
@@ -1102,9 +1080,6 @@ footer .aktiv {
         aspect-ratio: 2.3 / 1;
     }
 
-    .seite-film .filmgalerie img {
-        display: block;
-    }
 
     /* Beschreibungstext */
 
