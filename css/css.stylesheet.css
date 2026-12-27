@@ -520,6 +520,7 @@ footer .aktiv {
     width: 50%;
     aspect-ratio: 1.4 / 1;
     min-width: 0;
+    margin: 0;
 }
 
 /* Einzelne Fotos */
@@ -753,13 +754,7 @@ footer .aktiv {
     /* Allgemeine Hauptüberschriften aller Unterseiten */
 
     .seitenheader h1 {
-        font-family: var(--schrift-titel), sans-serif;
-        font-size: var(--schrift-gross);
-        font-weight: var(--schrift-extrafett);
-        color: var(--pink);
         margin: var(--abstand-mobile) 0 var(--abstand-untertitel);
-        text-align: left;
-        grid-column: 1 / -1;
     }
 
     /* Allgemeine Buttons */
@@ -773,7 +768,6 @@ footer .aktiv {
     /* 18.3 – FOOTER ALLER SEITEN */
 
     footer {
-        flex-direction: row;
         gap: var(--abstand-mini);
         margin-top: 30px;
     }
@@ -789,12 +783,11 @@ footer .aktiv {
     footer a {
         font-size: var(--schrift-footer);
         border: 2px solid transparent;
-        padding: 3px var(--abstand-mini);
+        padding: 3px var(--abstand-mini)
     }
 
     footer .aktiv {
         border-color: var(--blau);
-        padding: 3px 4px 4px var(--abstand-mini);
     }
 
     /* Footer bei kurzen Seiten */
@@ -813,9 +806,6 @@ footer .aktiv {
         grid-row: 1;
         min-width: 44px;
         min-height: 44px;
-        position: relative;
-        z-index: 10;
-        pointer-events: auto;
     }
 
     #darkmode img {
@@ -866,7 +856,7 @@ footer .aktiv {
 
     .startseite h2 {
         font-size: var(--schrift-gross);
-        margin: var(--abstand-mobile) 0 var(--abstand-mobile);
+        margin: var(--abstand-mobile) 0;
     }
 
     /* Erster Abschnitt – Kamera */
@@ -879,7 +869,6 @@ footer .aktiv {
 
     .startseite .hero img {
         width: 62%;
-        order: -1;
     }
 
     .startseite .hero h2 br {
@@ -887,7 +876,6 @@ footer .aktiv {
     }
 
     .startseite .hero h2 {
-        font-size:var(--schrift-gross);
         text-align: center;
         margin-bottom: var(--abstand-mini);
     }
@@ -903,7 +891,7 @@ footer .aktiv {
     }
 
     .startseite .hero .button {
-        padding: var(--abstand-klein) var(--abstand-klein);
+        padding: var(--abstand-klein);
         margin-top: var(--abstand-mobile);
         margin-bottom: var(--abstand-mobile);
     }
@@ -953,7 +941,6 @@ footer .aktiv {
     /* Dritter Abschnitt – Steckbrief */
 
     .startseite .steckbrief-inhalt {
-        flex-direction: row;
         gap: 12px;
         min-height: 240px;
         padding-bottom: 0;
@@ -968,9 +955,8 @@ footer .aktiv {
 
     .startseite .steckbrief-inhalt p {
         text-align: left;
-        margin: 0 0 var(--abstand-klein);
+        margin: 0 5px var(--abstand-klein);
         max-width: 100%;
-        padding-left: 10px;
     }
 
     .startseite .steckbrief .button{
@@ -980,7 +966,6 @@ footer .aktiv {
 
     .startseite .steckbrief-inhalt img {
         width: 40%;
-        aspect-ratio: 1 / 1;
         transform: translateY(-15px) rotate(90deg) scale(2.5);
         margin: 0;
     }
@@ -1001,7 +986,6 @@ footer .aktiv {
 
     .jahreszahl {
         writing-mode: horizontal-tb;
-        text-orientation: mixed;
         font-size: var(--schrift-haupttitel);
         font-weight: var(--schrift-extrafett);
         letter-spacing: 0;
@@ -1042,7 +1026,7 @@ footer .aktiv {
 
     .seite-film .filmgalerie {
         grid-template-columns: 1fr 1.8fr;
-        grid-template-rows: repeat(2, minmax(0, 1fr));
+        grid-template-rows: 1fr 1fr;
         width: 100%;
         aspect-ratio: 2.3 / 1;
     }
@@ -1063,39 +1047,25 @@ footer .aktiv {
 
     /* 18.7 – STECKBRIEF */
 
-    /* Anordnung Text und Kamera */
+    /* Abstand zwischen Text und Kamera */
 
     .kamera-steckbrief {
-        flex-direction: row;
-        align-items: center;
         gap: var(--abstand-mobile);
-    }
-
-    /* Kameradaten links */
-
-    .kamera-daten {
-        display: block;
-        flex: 1;
-    }
-
-    .kamera-daten section {
-        margin-bottom: var(--abstand-gross);
     }
 
     /* Gedrehte Kamera rechts */
 
     .seite-steckbrief .kamera-oben {
         width: 38%;
-        height: auto;
         max-height: none;
-        transform: rotate(90deg) scale(3);
+        transform: rotate(90deg) scale(2.8);
         margin: 10px;
     }
 
     /* Beschreibungstexte */
 
     .kamera-daten p {
-        margin: 15px 0;
+        margin: var(--abstand-mobile) 0;
     }
 
     /* 18.8 – ÜBER MICH */
@@ -1144,9 +1114,7 @@ footer .aktiv {
     /* Zwischenüberschriften */
 
     .seite-impressum .impressum-inhalt h3 {
-        --schrift-text: monospace;
         font-size: var(--schrift-mittel);
-        line-height: 1.4;
     }
 
     /* Fliesstexte */
