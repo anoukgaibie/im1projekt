@@ -406,10 +406,9 @@ footer .aktiv {
     border-radius: var(--radius-kreis);
 }
 
-/* Blaue Trennlinien */
+/*Blaue Trennlinien */
 
-.startseite .jahresrueckblick,
-.startseite .filmwelt {
+.startseite main section:not(:last-child) {
     border-bottom: var(--trennlinie);
     padding-bottom: var(--abstand-gross);
 }
@@ -489,6 +488,7 @@ footer .aktiv {
     gap: var(--abstand-mittel);
     width: 100%;
     min-width: 0;
+    margin: 0;
 }
 
 /* Gestaltung der einzelnen Bilder */
@@ -567,7 +567,6 @@ footer .aktiv {
 
 .kamera-daten {
     flex: 1;
-    min-width: 0;
 }
 
 .kamera-daten section {
@@ -915,11 +914,7 @@ footer .aktiv {
     .startseite .galerie img {
         width: 100%;
     }
-
-    /* Blaue Trennlinien */
-
-    .startseite .jahresrueckblick,
-    .startseite .filmwelt {
+    .startseite main section:not(:last-child) {
         padding-bottom: var(--abstand-mittel);
     }
 
@@ -998,6 +993,7 @@ footer .aktiv {
     .fotogrid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: var(--abstand-mini) var(--abstand-klein);
+        margin: 0;
     }
 
     .fotogrid img {
