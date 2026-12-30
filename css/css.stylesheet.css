@@ -31,7 +31,7 @@
     --abstand-klein: 10px;
     --abstand-mittel: 20px;
     --abstand-gross: 50px;
-    --abstand-untertitel: 25px;
+    --abstand-untertitel: 25px 0;
 
     /* Abrundungen */
     --radius-mittel: 20px;
@@ -113,7 +113,7 @@ html {
 
 body {
     margin: 0;
-    padding: 30px 3% 10px;
+    padding: 30px 45px 10px;
     background-color: var(--beige);
     color: var(--schwarz);
     font-family: var(--schrift-text), monospace;
@@ -139,7 +139,7 @@ img {
     font-family: var(--schrift-titel), sans-serif;
     font-size: var(--schrift-gross);
     font-weight: var(--schrift-extrafett);
-    margin: 25px 0 var(--abstand-untertitel);
+    margin: var(--abstand-untertitel);
 }
 
 
@@ -152,8 +152,7 @@ img {
     font-family: var(--schrift-text), monospace;
     font-size: var(--schrift-zwischentitel);
     font-weight: normal;
-    margin: var(--abstand-mittel, 0px) 0
-    var(--abstand-klein);
+    margin: var(--abstand-mittel) 0;
 }
 
 
@@ -179,11 +178,9 @@ p {
     box-shadow: var(--schatten-button);
     display: inline-block;
     padding: 10px 20px;
-    align-self: flex-end;
     font-family: var(--schrift-text), monospace;
     border: none;
     margin-top: 10px;
-    pointer-events: auto;
     cursor: pointer;
 }
 
@@ -227,8 +224,7 @@ p {
     grid-column: 1 / -1;
 }
 
-
-/* 09 – ALLGEMEINE ANORDNUNGEN */
+/* 09 – ALLGEMEINE ANORDNUNGEN VON KAMERABESCHREIBUNG-BILD & FILMROLLE-FILMGALERIE*/
 
 .startseite .steckbrief-inhalt,
 .film-inhalt,
@@ -239,10 +235,6 @@ p {
     gap: 50px;
 }
 
-.startseite .steckbrief-inhalt {
-    min-height: 520px;
-    padding-bottom: 30px;
-}
 
 /* 10 – FOOTER */
 
@@ -251,9 +243,7 @@ footer {
     justify-content: space-between;
     align-items: center;
     color: var(--dunkelpink);
-    position: relative;
     margin-top: 60px;
-    margin-bottom: 0;
     padding-bottom: 20px;
 }
 
@@ -290,6 +280,12 @@ footer .aktiv {
     margin-top: auto;
 }
 
+/* STERNE */
+
+.startseite .stern,
+.kontakttext .stern {
+    font-size: 1.5em;
+}
 
 /* 11 – STARTSEITE */
 
@@ -314,15 +310,6 @@ footer .aktiv {
     text-align: center;
     margin: 0 0 20px;
     text-shadow: var(--schatten-titel);
-}
-
-/* Sterne */
-
-.startseite .stern {
-    font-size: 1.5em;
-    vertical-align: baseline;
-    position: relative;
-    top: -0.5px;
 }
 
 /* Navigationsleiste */
@@ -359,7 +346,7 @@ footer .aktiv {
     font-size: var(--schrift-startseite-jahreszahlen);
     font-weight: var(--schrift-extrafett);
     text-align: center;
-    margin: 40px 30px;
+    margin: 40px 0;
 }
 
 /* Erster Abschnitt – Kamera */
@@ -374,27 +361,25 @@ footer .aktiv {
 
 .startseite .hero img {
     width: 50%;
-    height: auto;
     filter: drop-shadow(var(--schatten-bild));
 }
 
 .startseite .hero h2 {
     text-align: left;
     margin: 0 0 25px;
-    line-height: 1.2;
 }
 
 /* Jahresrückblick */
 
 .startseite .jahresrueckblick p {
     text-align: center;
-    margin: 20px 30px;
+    margin: 30px 0;
 }
 
 /* Runde Fotos */
 
 .startseite .galerie {
-    margin:0;
+    margin:0; /*wegen figure*/
     display: flex;
     justify-content: space-between;
 }
@@ -415,41 +400,41 @@ footer .aktiv {
 
 /* Zweiter Abschnitt – Filmwelt */
 
-.startseite .filmwelt {
+.startseite .filmwelt { /*überschrift*/
     text-align: center;
 }
 
 .startseite .filmkamera {
     position: relative;
     width: 60%;
-    margin: 0 auto;
+    margin: 0 auto; /*container positioniert*/
 }
 
 .startseite .filmkamera img {
     width: 100%;
-    height: auto;
 }
 
 .startseite .filmkamera .button {
     position: absolute;
-    top: 57%;
-    left: 42%;
-    transform: translate(-50%, -50%);
+    top: 51%;
+    left: 30%;
 }
 
 .startseite .filmwelt p {
-    margin: 30px 0 0;
+    margin: 25px 0 0;
 }
 
 /* Dritter Abschnitt – Steckbrief: Kamerabild rechts */
 
+.startseite .steckbrief-inhalt {
+    min-height: 520px;
+}
+
 .startseite .steckbrief-inhalt img {
     width: 35%;
-    height: auto;
-    object-fit: contain;
     transform: rotate(90deg) scale(1.6);
     flex-shrink: 0;
-    pointer-events: none;
+    pointer-events: none; /*blockiert sonst Button*/
 }
 
 
@@ -475,7 +460,7 @@ footer .aktiv {
     color: var(--pink);
     font-family: var(--schrift-text), monospace;
     font-size: var(--schrift-startseite-jahreszahlen);
-    font-weight: var(--schrift-fett);
+    font-weight: var(--schrift-normal);
     letter-spacing: 100px;
     margin: 0;
 }
@@ -488,7 +473,7 @@ footer .aktiv {
     gap: var(--abstand-mittel);
     width: 100%;
     min-width: 0;
-    margin: 0;
+    margin: 0; /*figure*/
 }
 
 /* Gestaltung der einzelnen Bilder */
@@ -506,8 +491,7 @@ footer .aktiv {
 /* Filmrolle links */
 
 .filmrolle {
-    width: 45%;
-    height: auto;
+    width: 40%;
     object-fit: contain;
 }
 
@@ -520,8 +504,8 @@ footer .aktiv {
     gap: var(--abstand-klein);
     width: 50%;
     aspect-ratio: 1.4 / 1;
-    min-width: 0;
-    margin: 0;
+    min-width: 0; /*erlaubt schrumpfen weil zu viel Platz einnimmt*/
+    margin: 0; /*figure*/
 }
 
 /* Einzelne Fotos */
@@ -529,7 +513,6 @@ footer .aktiv {
 .filmgalerie img {
     width: 100%;
     height: 100%;
-    min-height: 0;
     object-fit: cover;
     border-radius: var(--radius-mittel);
 }
@@ -557,7 +540,7 @@ footer .aktiv {
 
 .filmabschnitt:not(:last-child) {
     border-bottom: var(--trennlinie);
-    padding-bottom: var(--abstand-mittel);
+    padding-bottom: var(--abstand-klein);
     margin-bottom: 30px;
 }
 
@@ -574,18 +557,15 @@ footer .aktiv {
 }
 
 .kamera-daten section:last-child {
-    margin-bottom: 0;
+    margin-bottom: 0; /*wegen grossem Abstand oben*/
 }
 
 /* Kamerabild rechts */
 
 .seite-steckbrief .kamera-oben {
     width: 35%;
-    height: auto;
-    max-height: 550px;
     object-fit: contain;
     flex-shrink: 0;
-    display: block;
     transform: translateY(-30px) rotate(90deg) scale(1.8);
 }
 
@@ -604,7 +584,6 @@ footer .aktiv {
 
 .uebermich-inhalt img {
     width: 100%;
-    height: auto;
     border-radius: var(--radius-gross);
 }
 
@@ -617,7 +596,6 @@ footer .aktiv {
 .spalte-rechts p {
     margin: 0 0 20px;
 }
-
 
 /* 16 – IMPRESSUM */
 
@@ -639,13 +617,6 @@ footer .aktiv {
 
 /* Hellblaue Kontaktbox */
 
-
-.kontakttext .stern {
-    font-size: 1.5em;
-    vertical-align: baseline;
-    line-height: 1;
-}
-
 .kontaktbox {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -661,6 +632,10 @@ footer .aktiv {
 .kontaktformular {
     display: flex;
     flex-direction: column;
+}
+
+.kontaktformular .button {
+    align-self: flex-end;
 }
 
 /* Beschriftungen */
@@ -712,7 +687,7 @@ footer .aktiv {
 
     html,
     body {
-        padding-top: 0;
+        padding: 0 8px 5px;
         overflow-x: hidden;
         max-width: 100%;
     }
@@ -727,11 +702,6 @@ footer .aktiv {
         overflow-wrap: break-word;
     }
 
-    /* Startseiten-Link */
-
-    .seitenheader {
-        padding-top: var(--abstand-mini);
-    }
 
     .seitenheader .startseite {
         margin-left: 0;
@@ -925,8 +895,8 @@ footer .aktiv {
     }
 
     .startseite .filmkamera .button {
-        top: 52%;
-        left: 42%;
+        top: 40%;
+        left: 23%;
     }
 
     .startseite .filmwelt p {
@@ -1063,14 +1033,13 @@ footer .aktiv {
     .seite-steckbrief .kamera-oben {
         width: 38%;
         max-height: none;
-        transform: rotate(90deg) scale(2.8);
-        margin: 10px;
+        transform: translateY(-60px)rotate(90deg) scale(2.8);
     }
 
     /* Beschreibungstexte */
 
     .kamera-daten p {
-        margin: var(--abstand-mobile) 0;
+        margin: var(--abstand-klein) 0;
     }
 
     /* 18.8 – ÜBER MICH */
