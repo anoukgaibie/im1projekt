@@ -687,9 +687,13 @@ footer .aktiv {
 
     html,
     body {
-        padding: 0 8px 5px;
         overflow-x: hidden;
         max-width: 100%;
+    }
+
+    body {
+        padding: 0 18px 10px;
+        min-height: 100dvh;
     }
 
     img {
@@ -711,27 +715,22 @@ footer .aktiv {
 
     .seite-film h2,
     .seite-steckbrief h2,
-    .seite-uebermich h2,
     .seite-impressum h2 {
-        font-family: var(--schrift-text), monospace;
         font-size: var(--schrift-zwischentitel);
-        font-weight: normal;
-        color: var(--dunkelpink);
         margin: var(--abstand-mini) 0 var(--abstand-mini);
-        text-align: left;
     }
 
     /* Allgemeine Hauptüberschriften aller Unterseiten */
 
     .seitenheader h1 {
-        margin: var(--abstand-mobile) 0 var(--abstand-untertitel);
+        margin: var(--abstand-klein) 0 var(--abstand-klein);
     }
 
     /* Allgemeine Buttons */
 
     .startseite .button,
     .seite-kontakt .kontaktformular .button {
-        padding: 9px var(--abstand-mobile);
+        padding: 8px var(--abstand-klein);
     }
 
 
@@ -739,7 +738,9 @@ footer .aktiv {
 
     footer {
         gap: var(--abstand-mini);
-        margin-top: 30px;
+        margin-top: auto;
+        padding-top: 20px;
+        padding-bottom: 10px;
     }
 
     footer small {
@@ -756,24 +757,17 @@ footer .aktiv {
         padding: 3px var(--abstand-mini)
     }
 
-    footer .aktiv {
-        border-color: var(--blau);
-    }
-
     /* Footer bei kurzen Seiten */
 
     .seite-steckbrief footer,
-    .seite-impressum footer,
     .seite-kontakt footer {
         margin-top: auto;
-        padding-top: 40px;
+        padding-bottom: 0;
     }
 
     /* Darkmode-Button */
 
     #darkmode {
-        grid-column: 2;
-        grid-row: 1;
         min-width: 44px;
         min-height: 44px;
     }
@@ -781,7 +775,6 @@ footer .aktiv {
     #darkmode img {
         width: 40px;
     }
-
 
     /* 18.4 – STARTSEITE */
 
@@ -795,8 +788,6 @@ footer .aktiv {
     /* Samsung Logo */
 
     .startseite .logo {
-        grid-column: 1;
-        grid-row: 1;
         font-size: var(--schrift-logo);
     }
 
@@ -805,7 +796,7 @@ footer .aktiv {
     .startseite h1 {
         grid-column: 1 / -1;
         grid-row: 2;
-        margin: var(--abstand-mini) 0;
+        margin-bottom: 8px;
     }
 
     /* Blaue Navigationsleiste */
@@ -813,7 +804,7 @@ footer .aktiv {
     .startseite header nav {
         grid-row: 3;
         justify-content: space-evenly;
-        gap: var(--abstand-mittel);
+        gap: var(--abstand-klein);
         padding: var(--abstand-klein) 2px;
     }
 
@@ -833,7 +824,7 @@ footer .aktiv {
 
     .startseite .hero {
         flex-direction: column;
-        gap: var(--abstand-mobile);
+        gap: var(--abstand-mittel);
         padding-top: var(--abstand-mittel);
     }
 
@@ -847,12 +838,11 @@ footer .aktiv {
 
     .startseite .hero h2 {
         text-align: center;
-        margin-bottom: var(--abstand-mini);
+        margin-bottom: 0;
     }
 
     .startseite .hero p {
         text-align: center;
-        margin: 0 auto var(--abstand-mobile);
     }
 
     .startseite .hero div {
@@ -861,15 +851,13 @@ footer .aktiv {
     }
 
     .startseite .hero .button {
-        padding: var(--abstand-klein);
-        margin-top: var(--abstand-mobile);
-        margin-bottom: var(--abstand-mobile);
+        margin-bottom: var(--abstand-klein);
     }
 
     /* Jahresrückblick */
 
     .startseite .jahresrueckblick p {
-        margin: var(--abstand-mini) 0 var(--abstand-mobile);
+        margin: var(--abstand-mini) 0;
     }
 
     /* Sechs runde Fotos nebeneinander */
@@ -878,7 +866,7 @@ footer .aktiv {
         display: grid;
         grid-template-columns: repeat(6, 1fr);
         gap: var(--abstand-klein);
-        margin-top: var(--abstand-mittel);
+        margin-top: var(--abstand-klein);
     }
 
     .startseite .galerie img {
@@ -900,40 +888,30 @@ footer .aktiv {
     }
 
     .startseite .filmwelt p {
-        margin: var(--abstand-klein) auto 0;
-        max-width: 40ch;
+        margin: var(--abstand-mini) auto 0;
+        max-width: 30ch;
     }
 
     /* Dritter Abschnitt – Steckbrief */
 
     .startseite .steckbrief-inhalt {
-        gap: 12px;
+        gap: 8px;
         min-height: 240px;
-        padding-bottom: 0;
-        overflow-x: clip;
     }
 
     .startseite .steckbrief-inhalt div {
         flex: 1;
-        width: auto;
-        min-width: 0;
     }
 
     .startseite .steckbrief-inhalt p {
-        text-align: left;
-        margin: 0 5px var(--abstand-klein);
-        max-width: 100%;
+        margin: 0 2px var(--abstand-mini);
     }
 
-    .startseite .steckbrief .button{
-        margin: 10px;
-    }
     /* Gedrehte Kamera rechts */
 
     .startseite .steckbrief-inhalt img {
         width: 40%;
         transform: translateY(-15px) rotate(90deg) scale(2.5);
-        margin: 0;
     }
 
     /* 18.5 – JAHRESRÜCKBLICK */
@@ -942,9 +920,9 @@ footer .aktiv {
 
     .jahresbox {
         flex-direction: column;
-        gap: var(--abstand-klein);
-        border-radius: 35px;
-        padding: var(--abstand-klein) 16px var(--seitenabstand);
+        gap: var(--abstand-mini);
+        border-radius: var(--radius-button);
+        padding: var(--abstand-mini) 15px var(--abstand-klein);
         margin-bottom: var(--abstand-klein);
     }
 
@@ -953,24 +931,21 @@ footer .aktiv {
     .jahreszahl {
         writing-mode: horizontal-tb;
         font-size: var(--schrift-haupttitel);
-        font-weight: var(--schrift-extrafett);
         letter-spacing: 0;
-        text-align: left;
-    }
+  }
 
     /* Fotos in drei Spalten */
 
     .fotogrid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: var(--abstand-mini) var(--abstand-klein);
-        margin: 0;
+        margin: 0;/*figure*/
     }
 
     .fotogrid img {
         aspect-ratio: 5 / 4;
-        border-radius: var(--radius-gross);
+        border-radius: var(--radius-mittel);
     }
-
 
     /* 18.6 – FILMWELT */
 
@@ -985,54 +960,44 @@ footer .aktiv {
 
     .seite-film .filmrolle {
         width: 65%;
-        max-width: 240px;
-        margin: 0 auto;
+        margin: -15px auto;
+
     }
 
     /* Fotogalerie */
 
     .seite-film .filmgalerie {
-        grid-template-columns: 1fr 1.8fr;
+        grid-template-columns: 1fr 1.6fr;
         grid-template-rows: repeat(2, minmax(0, 1fr));
         width: 100%;
-        aspect-ratio: 2.3 / 1;
-        min-height: 0;
+        aspect-ratio: 2 / 1;
+        min-height: 180px;
     }
 
     .seite-film .filmgalerie img {
         width: 100%;
         height: 100%;
-        min-height: 0;
         object-fit: cover;
     }
 
     /* Beschreibungstext */
 
     .seite-film .filmabschnitt p {
-        text-align: left;
-        margin: var(--abstand-mobile) 0 0;
+        margin: var(--abstand-mobile) 0 var(--abstand-klein);
     }
-
-    /* Blaue Trennlinien */
-
-    .seite-film hr {
-        margin: var(--abstand-mobile) 0;
-    }
-
 
     /* 18.7 – STECKBRIEF */
 
     /* Abstand zwischen Text und Kamera */
 
     .kamera-steckbrief {
-        gap: var(--abstand-mobile);
+        gap: var(--abstand-gross);
     }
 
     /* Gedrehte Kamera rechts */
 
     .seite-steckbrief .kamera-oben {
         width: 38%;
-        max-height: none;
         transform: translateY(-60px)rotate(90deg) scale(2.8);
     }
 
@@ -1065,7 +1030,7 @@ footer .aktiv {
     /* Bilder */
 
     .seite-uebermich .uebermich-inhalt img {
-        border-radius: 45px;
+        border-radius:50px;
         order: -1;
     }
 
@@ -1076,7 +1041,6 @@ footer .aktiv {
         margin: 0;
     }
 
-
     /* 18.9 – IMPRESSUM */
 
     /* Textabschnitte */
@@ -1085,25 +1049,11 @@ footer .aktiv {
         margin-bottom: var(--abstand-mittel);
     }
 
-    /* Zwischenüberschriften */
-
-    .seite-impressum .impressum-inhalt h3 {
-        font-size: var(--schrift-mittel);
-    }
-
     /* Fliesstexte */
 
     .seite-impressum .impressum-inhalt p {
-        text-align: left;
         margin: 0;
     }
-
-    /* E-Mail */
-
-    .seite-impressum .impressum-inhalt a {
-        overflow-wrap: anywhere;
-    }
-
 
     /* 18.10 – KONTAKT */
 
@@ -1112,7 +1062,7 @@ footer .aktiv {
     .kontaktbox {
         grid-template-columns: 1fr;
         width: 100%;
-        gap: var(--abstand-mittel);
+        gap: var(--abstand-gross);
         padding: 15px;
     }
 
