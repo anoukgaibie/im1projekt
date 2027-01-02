@@ -1,3 +1,5 @@
 .idea/
-# Alle Bilderordner ignorieren
-/image/
+
+# Bilderordner ignorieren
+/image/jahresrückblick/
+/image/uebermich/
